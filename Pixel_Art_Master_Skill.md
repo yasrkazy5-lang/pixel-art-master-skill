@@ -552,3 +552,4 @@ Do not promote a technique to Practically tested without a real test. Prefer off
 - **v0.3:** Expanded scope to websites, apps, and games; added SPECC planning, pixel quality, UI, export, and delivery guidance.
 - **v0.4:** Added further workflow and learning notes.
 - **v0.5:** Consolidated the existing skill with structured study notes from Mislav Parts 1–3 and AdamCYounis UI/engine videos, plus a unified cross-platform production workflow.
+- **v1.0:** Added end-to-end production playbooks for advanced drawing cleanup, palettes/materials, character systems, animation/sprite sheets, tilesets/world-building, backgrounds, VFX, complete UI systems, web/app/engine integration, reference analysis, QA, delivery packages, and practical validation projects; expanded source bibliography.
