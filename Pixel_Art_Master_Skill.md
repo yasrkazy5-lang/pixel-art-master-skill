@@ -553,3 +553,108 @@ Do not promote a technique to Practically tested without a real test. Prefer off
 - **v0.4:** Added further workflow and learning notes.
 - **v0.5:** Consolidated the existing skill with structured study notes from Mislav Parts 1–3 and AdamCYounis UI/engine videos, plus a unified cross-platform production workflow.
 - **v1.0:** Added end-to-end production playbooks for advanced drawing cleanup, palettes/materials, character systems, animation/sprite sheets, tilesets/world-building, backgrounds, VFX, complete UI systems, web/app/engine integration, reference analysis, QA, delivery packages, and practical validation projects; expanded source bibliography.
+
+
+## 17. Deep-dive research expansion (2026-12-13)
+
+This research pass expands the skill beyond the first production playbook. These notes are reference-supported unless explicitly marked as tested; no hands-on engine test is implied.
+
+### 17.1 Pixel-art fundamentals as a visual language
+- Pixel art is not merely a small image enlarged with nearest-neighbor filtering. The artist deliberately controls pixel placement, clusters, edges, value grouping, and shape readability.
+- Judge an asset at native size first. High zoom is for cleanup, not for deciding whether the image works.
+- Design with a deliberate pixel grid. Avoid mixing pixel scales accidentally; if a higher-resolution detail is required, make the change intentional and consistent.
+- Build form from large masses to small clusters. The silhouette and value grouping should communicate the subject before texture is added.
+- Treat each isolated pixel as a decision: it should clarify shape, material, motion, or focal emphasis.
+
+### 17.2 Edge control, clusters, and common defects
+- **Pixel clusters:** organize adjacent pixels into coherent regions. Cluster shape is often more important than the total number of colors.
+- **Doubles:** repeated or irregular stair-step patterns can make curves appear lumpy; inspect the contour's run lengths and correct the rhythm.
+- **Jaggies:** uneven edge steps that distract from the intended curve or diagonal. Fix the edge pattern rather than blurring it.
+- **Banding:** parallel rows of similarly shaped clusters can flatten a form. Break the alignment and use clusters that follow volume.
+- **Pillow shading:** shading that follows the outline concentrically without a real light source. Replace it with planes that obey a defined light direction.
+- **Noisy texture:** too many isolated pixels compete with the silhouette. Reduce noise and reserve detail for material cues.
+- **Selective outlining:** vary outline presence or color to separate lit edges, shadow edges, and overlapping forms; apply consistently across the asset family.
+- **Dithering:** use patterned transitions for texture or limited palettes, but control pattern size, density, and direction. Avoid automatic checkerboarding everywhere.
+- **Anti-aliasing:** manually place intermediate colors only where they improve a curve or edge. Avoid softening the whole sprite or contaminating transparent borders.
+
+### 17.3 Palette construction and color relationships
+- Establish value readability before optimizing hue. A sprite that fails in grayscale usually needs stronger value grouping.
+- Build ramps by material and lighting role; share selected colors between ramps to keep an asset set cohesive.
+- Hue shifting is a design option, not a fixed law: shadows may move cooler and highlights warmer, but the environment and light source determine the correct direction.
+- Control saturation as well as brightness. Reserve high saturation for focal elements and gameplay-critical cues.
+- For a scene, define global ambient color, direct light, bounce light, and shadow color so characters, props, and tiles feel part of one world.
+- Create palette variants only after the base palette works. For day/night, weather, damage, or rarity variants, preserve material identity and contrast hierarchy.
+
+### 17.4 Animation analysis and timing
+- Analyze motion in terms of pose, spacing, timing, silhouette, and weight—not just frame count.
+- Use strong key poses first; add in-betweens only when they improve the action.
+- Use anticipation to prepare the viewer, a clear active/contact pose to communicate the action, and follow-through/recovery to sell weight.
+- Sub-pixel animation can suggest movement smaller than one pixel by shifting clusters or alternating shapes; use carefully because it can create shimmer at low resolutions.
+- Smear frames and motion trails are stylized tools for fast actions. Preserve the direction and readable silhouette.
+- For loops, compare the final frame to the first and inspect the transition at actual playback speed.
+- For VFX and attacks, identify the gameplay event: wind-up, launch, travel, hit, reaction, and dissipation may need distinct timings.
+
+### 17.5 Effects design recipes
+Use these as construction logic, not as fixed templates:
+- **Fire:** establish the outer silhouette and upward motion; animate changing tongues and a bright inner region; vary the contour so it does not look like a static zigzag.
+- **Explosion:** begin with a compact flash, expand into an irregular mass, add debris/sparks, then separate and fade smoke.
+- **Smoke:** use expanding soft-edged clusters, drifting motion, and gradual breakup; keep the silhouette distinct from the background.
+- **Water splash:** show a contact point, upward arcs/droplets, a spread or crown, then falling droplets and settling ripples.
+- **Electricity:** use branching, angular paths and irregular pulses; avoid a uniform repeating zigzag.
+- **Magic/projectile:** make origin, direction, travel, impact, and disappearance clear; coordinate color and shape with gameplay meaning.
+- **Dust/impact:** use a brief high-contrast burst, directional particles, and a quick fade; avoid obscuring the target for too long.
+- **Loop test:** check first/last frame continuity, pivot/origin, transparency, and playback over the real game background.
+
+### 17.6 Tile topology and map stress testing
+- Do not draw only a pretty isolated tile. Build the transition system: center, edges, outer corners, inner corners, cliffs, caps, and terrain transitions.
+- Verify the exact autotile bitmask and tile ordering expected by the target engine/editor; a visually correct set can still import incorrectly.
+- Test repeated patterns over a large area to reveal obvious rhythm, seams, and overused variants.
+- Stress-test narrow paths, concave/convex corners, holes, islands, mixed terrain, and collision boundaries.
+- Use overlay props and decals sparingly; they should not conceal collision cues or create false walkable surfaces.
+- For isometric assets, validate the footprint and contact shadow on the grid; a prop's visual center is not necessarily its ground contact point.
+
+### 17.7 Sprite-sheet and atlas engineering
+- Distinguish a **sprite sheet** (frames arranged for animation), a **texture atlas** (many independent sprites packed together), and a **tileset** (grid-based terrain/level pieces).
+- Keep frame cell dimensions stable when using grid slicing. If frames vary, use explicit metadata or individual frame rectangles.
+- Keep consistent pivots, baseline, and origin across animation frames.
+- Use transparent PNG for lossless pixel-art exports. Avoid JPEG for sprites with sharp edges or transparency.
+- Use nearest-neighbor/point filtering and integer display scaling when crisp pixels are required.
+- Texture bleeding can occur when sampling reaches neighboring atlas regions. Depending on the engine/packer, use padding or edge extrusion, correct slicing metadata, and whole-pixel positioning.
+- Verify import settings in the actual engine version. Do not assume a setting from one editor or engine applies unchanged to another.
+- Keep source artwork and exported runtime assets separate; never overwrite editable source with a flattened export.
+
+### 17.8 UI system design and usability checks
+- Begin with user tasks and information hierarchy, then build a component library and visual skin.
+- Define tokens for spacing, borders, panel fills, typography, icon dimensions, and state colors.
+- Every interactive control needs a visible state model; keyboard/gamepad focus and touch feedback matter even when hover is unavailable.
+- Pixel fonts must be tested for actual reading, not just aesthetic fit. Check numbers, punctuation, mixed scripts, and localization.
+- Keep important labels as real text where the platform supports it; use pixel art for frames, icons, decorative elements, and illustrations.
+- Test the interface at smallest supported screen size, different aspect ratios, safe areas, light/dark backgrounds, and actual touch targets.
+- Avoid UI motion that blocks play or causes distraction; support reduced motion where appropriate.
+
+### 17.9 Reference study method
+For every new tutorial or article:
+1. Record author, title, URL, publication/update date if available, and topic.
+2. Separate directly demonstrated facts from the author's opinions or style choices.
+3. Extract a small number of actionable rules, not a long paraphrase.
+4. Compare the rules against at least one other credible source for important technical claims.
+5. Label claims as reference-supported, cross-checked, practically tested, or version-sensitive.
+6. Add a practice exercise that would reveal whether the rule is understood.
+7. Keep source-specific settings separate from general art principles.
+
+### 17.10 Research references added in this pass
+- Lospec advanced tutorial index and topic tags (lines, color, animation, character, shading, tiles, isometric, dithering, backgrounds): https://lospec.com/pixel-art-tutorials/advanced
+- Lospec animation tutorials and examples (walk cycle, fabric/flags, motion blur, idle, glitch, explosions, fluids): https://lospec.com/pixel-art-tutorials/animation
+- Pixel Art School learning roadmap (workflow, nature, industrial materials, sprites, tiles, perspective, mockups, animation): https://pixelart.school/learn/how-to-learn-pixel-art
+- Pixel Art School lesson index and practice trainers: https://pixelart.school/learn
+- Pixelbolt VFX guides (fire, explosion, smoke, water, slime, magic; editable browser recipes and sprite-sheet/atlas/GIF export): https://skulitom.github.io/Pixelbolt/guides/
+- Pixelbolt effects gallery (100 recipes spanning particles, liquids, motion, tilesets, scenes, and more): https://skulitom.github.io/Pixelbolt/gallery/
+- Pixor game-art technical guide (engine import, filtering, scaling, sprite production): https://pixor.art/learn/pixel-art-for-games/
+- PixeMaker sprite-sheet guide (padding, texture bleeding, export): https://www.pixemaker.com/how-to-make-a-sprite-sheet
+- PixelFX repository (244 coded pixel-art effects and animations; use as a study/reference library, not proof that its output matches every art direction): https://github.com/patch-gg/pixelfx
+- PixelLab animated VFX walkthrough (generation, animation cleanup, loop/color/pivot correction): https://www.youtube.com/watch?v=t8FIMv-8QpI
+- Pixel fire animation tutorial (shape, organic movement, timing, looping): https://www.youtube.com/watch?v=CqWc9-a4BJw
+- Pixel Art School roadmap article (sequenced practice from basics to complete scenes): https://faculte.org/pixel-art/
+
+### 17.11 Confidence and limitation note
+This expansion is a research synthesis from the linked references and search excerpts. It is not a claim that all 586+ Lospec tutorials, every Pixelbolt recipe, or every linked guide has been read in full. The material should be deepened topic by topic, and practical claims must remain unverified until reproduced in an editor or target project.
