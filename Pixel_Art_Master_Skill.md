@@ -658,3 +658,167 @@ For every new tutorial or article:
 
 ### 17.11 Confidence and limitation note
 This expansion is a research synthesis from the linked references and search excerpts. It is not a claim that all 586+ Lospec tutorials, every Pixelbolt recipe, or every linked guide has been read in full. The material should be deepened topic by topic, and practical claims must remain unverified until reproduced in an editor or target project.
+
+
+## 18. Advanced artist-level study: form, perspective, and visual clarity
+
+### 18.1 Shape language and visual hierarchy
+- Assign a shape language to each design: circles/curves can feel soft or friendly, squares can feel stable or heavy, and triangles can feel sharp or dangerous. These are visual tendencies, not universal meanings.
+- Use a primary, secondary, and tertiary shape hierarchy. The primary mass should read first; secondary forms explain construction; tertiary details support material and identity.
+- Compare positive and negative shapes. A character's silhouette is partly defined by the gaps between limbs, weapon, tail, ears, and equipment.
+- Test recognition as a flat one-color silhouette, then as a tiny thumbnail. If the subject is unclear, simplify before adding detail.
+- Use controlled asymmetry to make characters, props, and environments distinctive. Preserve asymmetry across views and animation unless a deliberate mirrored design is intended.
+
+### 18.2 Perspective systems
+Choose one projection for a scene and document its rules:
+- **Side view:** establish ground line, horizon, overlap order, and consistent side-facing proportions.
+- **Top-down:** define how much of the top surfaces are visible, how walls occlude actors, and how feet/contact points align to the ground plane.
+- **Three-quarter:** establish a repeatable view angle and consistent visible side/top planes. Avoid changing the angle from asset to asset.
+- **Isometric/axonometric:** construct a grid first; keep parallel world axes parallel in the image and use consistent verticals. Do not mix true isometric and 2:1 dimetric assumptions without documenting the chosen projection.
+- **Perspective backgrounds:** use a horizon, vanishing directions, and depth grouping. Pixel stair-steps should follow the underlying perspective rather than being decorative noise.
+- For every object, define its ground footprint separately from its visual silhouette. Place shadows and collision shapes using the footprint/contact point.
+
+### 18.3 Constructing complex forms at low resolution
+- Block in the largest masses and planes before contour detail.
+- Use overlap and value separation to show depth when outlines alone become too thick.
+- Reserve internal lines for structural boundaries, material changes, and important folds.
+- Simplify anatomy and mechanical construction according to the target pixel size. At very small sizes, communicate only the most identifying features.
+- Use consistent foreshortening and volume cues across a character's views.
+- When an object becomes unreadable, try changing its angle, silhouette, or value grouping before increasing resolution.
+
+### 18.4 Light and shadow as a system
+Define these separately:
+- **Key/direct light:** strongest directional source; determines the primary plane contrast.
+- **Ambient light:** broad environmental illumination that affects shadow color and overall contrast.
+- **Bounce light:** reflected illumination from nearby surfaces; use sparingly so shadows remain readable.
+- **Cast shadow:** shape projected by an object onto another surface.
+- **Form shadow:** the part of a volume turned away from the light.
+- **Contact shadow:** small dark region where surfaces touch; anchors feet, props, and objects.
+- **Rim light:** narrow edge highlight used only when justified by a strong backlight or stylized treatment.
+- Do not outline every object with a bright rim. Keep the light direction and shadow softness/style coherent across the scene.
+- For night, dawn, indoor, underwater, or fire-lit scenes, redesign the light and palette relationships rather than applying one global color overlay.
+
+### 18.5 Environment art and architectural construction
+- Build architecture from readable masses: foundation, walls, roof, openings, trim, and major structural supports.
+- Keep repeated elements (windows, beams, bricks, roof tiles) aligned to a construction grid and consistent perspective.
+- Use value grouping to separate foreground architecture from background structures.
+- Design modular building parts with consistent dimensions and connection points; test multiple combinations before producing many variants.
+- Add wear and storytelling details only after the structure reads: cracks, vegetation, signage, clutter, damage, and lighting.
+- Use scale references such as doors, stairs, furniture, and characters to keep buildings believable within the game world.
+- For interiors, map occlusion: which wall is removed, what sits in front, and which objects can overlap the player.
+
+## 19. Advanced animation craft and production control
+
+### 19.1 Motion principles translated to pixel art
+- **Timing:** frame duration controls perceived weight and speed. A held pose can communicate weight; evenly spaced frames can feel mechanical.
+- **Spacing:** the distance an element travels between frames controls acceleration and deceleration.
+- **Arcs:** hands, weapons, heads, tails, and particles usually follow a readable path; avoid accidental zigzagging.
+- **Anticipation:** prepare an action with a small counter-movement or compression.
+- **Follow-through:** secondary elements continue moving after the main body stops.
+- **Overlap:** different body parts need not start and stop at the same time.
+- **Squash and stretch:** use selectively to communicate impact or elasticity while preserving the character's identity and volume.
+- **Silhouette clarity:** the active pose should read instantly, especially in combat and UI feedback.
+- These principles should be adapted to the frame budget; do not force every animation to include every principle.
+
+### 19.2 Production matrices
+Before animating, write a table or manifest for each actor:
+- Action/state name.
+- Direction(s).
+- Frame count and cell dimensions.
+- Frame duration or per-frame timing.
+- Loop / one-shot behavior.
+- Pivot and ground baseline.
+- Events (attack active frame, footstep, landing, hitbox cue).
+- Required variants (weapon, costume, team color, damage state).
+- Engine animation name and export filename.
+
+### 19.3 Combat and interaction animation
+- Separate anticipation, active/contact, follow-through, and recovery.
+- Ensure the visual impact frame aligns with the gameplay hit event; do not rely on animation appearance alone to define hit detection.
+- Keep weapon arcs and trails clear of the character's body and target.
+- Provide distinct visual language for miss, hit, block, critical hit, and cooldown where required.
+- Use brief hit-stop or screen feedback only if the target game supports it and it does not harm accessibility.
+- Make damage/hurt poses readable without hiding the character's facing direction or gameplay state.
+
+### 19.4 Animation defect diagnosis
+- **Foot sliding:** check pivot, baseline, and contact-frame placement.
+- **Jitter:** compare silhouette bounds and pivot across frames; check fractional camera movement and inconsistent sprite origins.
+- **Moonwalking:** verify foot order, body direction, and spacing through the cycle.
+- **Weightless movement:** strengthen compression, contact, anticipation, and timing contrast.
+- **Stiff secondary motion:** delay hair, cloth, tails, and accessories relative to the torso.
+- **Popping loop:** compare first/last pose and velocity; adjust the transition rather than adding random frames.
+- **Unreadable attack:** simplify the active silhouette, increase contrast at impact, and separate trail from body.
+- **Dither crawl:** avoid shifting a static dither pattern unpredictably between frames; use stable texture or a simpler ramp.
+
+## 20. Production design for complete asset libraries
+
+### 20.1 Asset taxonomy and naming
+Use stable, searchable names such as:
+- `character_hero_idle_south_000.png`
+- `character_hero_attack_east_003.png`
+- `environment_forest_grass_inner_corner.png`
+- `ui_button_primary_pressed.png`
+- `vfx_hit_spark_002.png`
+
+Maintain a manifest with asset ID, category, source file, export file, dimensions, palette, pivot, animation tags, license/source, and status. Avoid ambiguous names like `final2_new.png`.
+
+### 20.2 Consistency rules across a project
+- Define a shared pixel density, outline policy, palette system, lighting direction, camera, and material language.
+- Create a scale chart containing the hero, NPC, enemy, door, tree, furniture, tile, and UI icon.
+- Create a color/style bible and reference sheet before parallel production.
+- Review assets together in a contact sheet and a representative game scene; isolated review misses style drift.
+- If multiple artists or AI tools contribute, assign one art-direction pass to normalize pixel scale, palette, outline, lighting, and detail density.
+
+### 20.3 Scope and production planning
+- Build a vertical slice: one representative character, one environment area, a few props, a basic UI screen, and one VFX sequence.
+- Validate the vertical slice in the actual product before producing a large content batch.
+- Prioritize gameplay-critical assets and reusable modules.
+- Track dependencies: character scale affects doors and props; tile dimensions affect collision and camera; UI safe areas affect HUD placement.
+- Keep a change log when the art direction changes, and identify which assets need rework.
+
+### 20.4 Accessibility and communication
+- Never rely on hue alone for team, rarity, danger, or success; add shape, icon, label, or pattern cues.
+- Check text contrast and small-size legibility, including Arabic/Latin mixed UI when applicable.
+- Keep motion effects brief and non-obstructive; allow reduced motion or static alternatives where the platform/product needs them.
+- Distinguish decorative illustration from interactive control in the deliverable.
+
+## 21. Advanced critique protocol
+
+Review every asset in this order; do not start by nitpicking single pixels:
+1. **Brief compliance:** does it solve the requested function and match target size/platform?
+2. **Readability:** can the subject and action be recognized at native size?
+3. **Silhouette/composition:** are the major masses and negative spaces clear?
+4. **Value structure:** does the light/dark grouping communicate form and focal priority?
+5. **Perspective/anatomy:** are construction and view rules consistent?
+6. **Palette/material:** are color ramps and surface cues intentional?
+7. **Pixel craft:** inspect clusters, line rhythm, jaggies, banding, stray pixels, AA, and dithering.
+8. **Motion:** inspect timing, spacing, arcs, pivots, loop, and active frames.
+9. **Integration:** inspect slicing, filtering, scaling, collision footprint, UI states, and actual device/game view.
+10. **Delivery:** verify formats, dimensions, filenames, source files, and documentation.
+
+Use a defect report with: severity, location/frame, observed symptom, likely cause, proposed correction, and retest result. Fix the highest-level cause first. Do not polish a detail that will be removed by a silhouette or composition redesign.
+
+## 22. Research and source evaluation protocol
+
+- Prefer original artist tutorials, established books, editor documentation, engine documentation, and reproducible demonstrations.
+- Treat tutorial directories as indexes, not evidence that every listed tutorial has been studied.
+- For a technical claim, compare the relevant official documentation with an independent practical guide when possible.
+- Record publication date and software version for version-sensitive instructions.
+- Avoid copying a tutorial's exact design; extract the principle and apply it to a different practice asset.
+- Do not treat a commercial tool's marketing page as neutral evidence of artistic quality.
+- Keep a source ledger: URL, author, subject, date accessed, sections actually read/watched, key rules extracted, and limitations.
+- Distinguish source discovery, full reading, transcript study, visual study, and hands-on reproduction as different evidence levels.
+
+### New references screened in this research pass
+- Lospec tutorial repository (586 listed tutorials; useful index for classic and advanced techniques): https://lospec.com/pixel-art-tutorials/
+- Pixel Logic: A Guide to Pixel Art (long-form visual guide; covers linework, color, perspective, AA, dithering, and readability): https://pixelation.org/
+- PixeMaker practical guides (fundamentals, palettes, sprite sheets, animation, tilesets): https://www.pixemaker.com/guides
+- Pixor game pixel-art guide (base resolution, scale consistency, animation matrices, engine import, and 3D-rendered sprite workflows): https://pixor.art/learn/pixel-art-for-games/
+- Pixel art drawing technique guide (clusters, line rhythm, banding, dithering, selective AA): https://pixelartdrawing.com/learn/pixel-art-drawing-techniques/
+- Pixel Art Reference Library (animation, tilesets, sprite sizes, and sheet guides): https://pikanim.com/learn/guides
+- ProkStudio pixel-art fundamentals skill (canvas density, edge control, shading, dithering, critique checklist): https://github.com/ProkStudio/skills/tree/main/skills/game/2d/pixel-art-fundamentals
+- Fenre game-graphics skill (art pipeline, character design, animation, tilesets, UI, VFX): https://github.com/fenre/skills
+- YodaHut index of AdamCYounis Aseprite course (60 lessons / 27h 16m; curriculum index only, not watched in this pass): https://yodahut.com/library/591
+
+### Research scope note
+This pass screened the above resources and extracted the described topic coverage from available pages/search excerpts. It did not constitute a full watch of the 27-hour course or a complete reading of every Lospec tutorial. No hands-on art or engine integration test was run in this pass. All new content remains reference-supported or cross-reference-informed, not practically tested.
