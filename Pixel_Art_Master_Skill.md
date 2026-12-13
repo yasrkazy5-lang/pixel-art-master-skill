@@ -1,6 +1,6 @@
 # Pixel Art Master Skill
 
-**Version:** 0.5  
+**Version:** 1.0  
 **Updated:** 2026-12-13  
 **Purpose:** A reusable skill for creating production-ready Pixel Art assets for websites, mobile apps, and games.
 
@@ -214,7 +214,339 @@ Possible assets: characters, NPCs, enemies, items, weapons, HUD, menus, tilesets
 - The 100-credit study budget was used with the user's approval. No further credits should be spent without new approval.
 - Reading a source or transcript is not the same as completing hands-on practice. Mark a technique as practically verified only after actually creating and testing it.
 
-## 14. Version history
+
+## 14. Expanded production playbook (v1.0)
+
+This section turns the foundations into repeatable production procedures. Treat numeric sizes and frame counts as starting points, not universal laws. The target platform, visual style, and readability tests decide the final values.
+
+### 14.1 Project brief and art direction
+
+Before producing assets, create a one-page art brief containing:
+
+- Product type: game, website, mobile app, icon set, animation, or illustration.
+- Audience, genre, mood, and intended use.
+- Target display resolution and the smallest real display size.
+- Pixel scale, base canvas, grid/tile size, projection, and camera.
+- Palette rules, outline policy, light direction, material language, and contrast hierarchy.
+- Required assets, animation states, variants, file formats, and delivery deadline.
+- Technical constraints: engine/editor, input method, memory/performance, localization, accessibility, and transparency.
+
+Create a small style bible before a large asset batch: one sample character, one prop, one environment tile, one UI panel, a palette sheet, and examples of line/outline rules. Do not silently change the style midway.
+
+### 14.2 Advanced pixel construction and cleanup
+
+Use these checks during drawing:
+
+- **Pixel clusters:** group pixels into intentional shapes; remove isolated pixels unless they communicate a deliberate sparkle, particle, or texture.
+- **Line rhythm:** inspect horizontal/vertical runs and diagonal slopes. Curves should change run lengths gradually.
+- **Jaggies:** identify irregular stair-steps that break a contour; fix the run pattern rather than applying blur.
+- **Banding:** avoid shading bands that trace the outline in parallel. Offset clusters to describe the form.
+- **Dithering:** use deliberate patterns for texture or transitions; control density and pattern scale. Do not use it as a substitute for a good value structure.
+- **Anti-aliasing:** add intermediate colors selectively inside forms. Avoid uncontrolled smoothing on silhouettes or across transparent edges.
+- **Outlines:** choose full, selective, or no outline intentionally. Keep outline thickness consistent with sprite scale and contrast.
+- **Negative space:** check holes, gaps, limbs, handles, and spaces between adjacent forms at native size.
+- **Pixel scale:** avoid mixing different apparent pixel sizes in one asset set unless the style intentionally calls for it.
+
+Cleanup pass: inspect at 1×, 2×, and high zoom; remove stray pixels; check corners and transparent edges; flip the canvas horizontally; view in grayscale; and test against both light and dark backgrounds.
+
+### 14.3 Palette design and material rendering
+
+Build palettes by value groups first, hue second:
+
+1. Define the darkest useful shadow, middle values, and brightest highlight.
+2. Build a ramp of roughly 3–5 steps per material as a starting point.
+3. Shift hue across the ramp where appropriate: cooler/darker shadows and warmer/lighter highlights are common, but environmental lighting can reverse or alter this.
+4. Share colors between ramps to unify the scene.
+5. Reserve the strongest saturation and contrast for focal points and gameplay-critical elements.
+6. Test the image in grayscale and at actual display size.
+
+Material cues:
+- Metal: sharp value changes, small bright highlights, controlled reflections.
+- Wood: directional grain and broad value planes; avoid random noise.
+- Stone: large structural planes first, sparse texture second.
+- Cloth: folds follow tension and gravity; avoid outlining every fold.
+- Glass/ice: sparse crisp highlights, transparency cues, and controlled cool shifts.
+- Skin: broad readable planes; avoid over-shading tiny faces.
+- Foliage: cluster masses and varied silhouettes before individual leaves.
+- Water: horizontal rhythm, reflected light, ripples, and coherent animation.
+- Fire: silhouette and motion first; use a clear bright core and darker outer structure appropriate to the palette.
+
+### 14.4 Character and creature design system
+
+For each character, define a model sheet with:
+
+- Front/side/back or required directional views.
+- Silhouette, height in pixels, head/body ratio, limb thickness, and pivot/foot baseline.
+- Palette ramps, outline thickness, facial pixel language, costume and equipment shapes.
+- Distinctive identifiers that survive at native size.
+- Idle, walk, run, jump/fall, attack, hit, hurt, death, interaction, and emote states as required.
+
+Production order:
+1. Draw a one-color silhouette.
+2. Test recognition at actual game scale and against busy backgrounds.
+3. Establish large masses and negative spaces.
+4. Add a limited palette and face/identity features.
+5. Create a neutral pose and turnarounds before animation.
+6. Reuse the same pixel scale, palette, and anatomy across all directions.
+7. Test variants (team, rarity, costume, damage) without losing identity.
+
+Do not mirror a sprite automatically when the opposite direction changes lighting, weapon placement, asymmetrical clothing, or anatomy. Mirroring is acceptable only when the design and game camera support it.
+
+### 14.5 Animation and sprite-sheet production
+
+Plan an animation matrix before drawing. For each animation record: name/tag, direction, frame count, frame dimensions, frame duration, loop behavior, pivot, and events.
+
+Animation principles:
+- Use key poses first, then add only the in-betweens needed for readable motion.
+- Check arcs, spacing, weight, anticipation, follow-through, and recovery.
+- Keep the feet/pivot stable when the character should remain grounded.
+- Use onion skinning to detect unintended jitter and shape drift.
+- Animate secondary motion (hair, cloth, accessories) after the main body reads.
+- Set frame durations deliberately; equal frame timing is not mandatory.
+- Preview at the intended game speed and at native display size.
+
+Common production sets:
+- Idle: subtle breathing or secondary motion, loop without a visible jump.
+- Walk: contact, down, passing, up; adapt frame count to style and speed.
+- Run: stronger extension, compression, and possible airborne pose.
+- Jump: anticipation, launch, apex, fall, landing.
+- Attack: anticipation, active frames, impact, follow-through, recovery.
+- Hit/death: clear readable pose changes; avoid excessive screen clutter.
+
+Sprite-sheet rules:
+- Lock cell width/height and frame order before export.
+- Keep a consistent pivot/foot baseline across frames.
+- Leave padding where the engine or atlas workflow requires it.
+- Prevent adjacent frames from bleeding into each other.
+- Use transparent PNG for the sheet; keep editable source files and animation tags.
+- Include a frame map or metadata: frame index, tag, duration, pivot, and event notes.
+- Re-import the exported sheet and verify frame slicing and playback; do not trust the preview alone.
+
+### 14.6 Tilesets, maps, and world-building
+
+World production sequence:
+1. Choose camera/projection (side, top-down, 3/4, isometric) and tile grid.
+2. Set character height and collision footprint relative to tiles.
+3. Create a quiet, seamless base tile for each terrain.
+4. Build edges, outer corners, inner corners, transitions, cliffs, walls, and platform caps.
+5. Add a small number of variants and decorative overlays to reduce repetition.
+6. Create a stress-test map containing narrow strips, holes, corners, islands, and mixed terrain.
+7. Build a representative scene with props, foreground, background, and gameplay paths.
+8. Check collision/readability and visual hierarchy in the engine.
+
+Autotile set sizes depend on the system: common approaches include 13-tile minimal transition sets, 16-corner sets, and 47-tile blob sets. Confirm the exact terrain bitmask/order expected by the target editor before drawing/exporting.
+
+World cohesion:
+- Reuse a shared palette and consistent light direction.
+- Separate foreground, playable ground, props, background, and atmospheric layers.
+- Vary silhouettes and value masses to avoid wallpaper repetition.
+- Keep gameplay paths and hazards readable before adding decoration.
+- Use parallax only when it improves depth; keep layer speeds and camera behavior documented.
+- For isometric scenes, lock the projection/grid and place all objects on it; keep top/left/right plane shading consistent.
+- For interiors, define wall/floor thickness, occlusion, and object footprints so props do not float or sink.
+
+### 14.7 Backgrounds, composition, and atmosphere
+
+- Define the focal point and viewing path before drawing details.
+- Use foreground/midground/background value separation.
+- Keep background contrast and saturation lower when the character or interface must dominate.
+- Design silhouettes that remain readable when reduced.
+- Use atmospheric perspective carefully: distant forms often have lower contrast and shifted color.
+- For parallax, separate layers by depth and test their movement at the actual camera speed.
+- Weather and time-of-day variants should change light, palette, and effects coherently rather than applying a simple tint.
+- Avoid placing high-detail texture behind important UI or text.
+
+### 14.8 Visual effects (VFX)
+
+For each effect, define its gameplay meaning, origin, direction, duration, screen coverage, palette, and layering order.
+
+Common effect families:
+- Impact: contact spark, hit flash, debris, recoil cue.
+- Slash/projectile: anticipation, travel, impact, dissipating trail.
+- Fire/explosion: expanding silhouette, bright core, debris/smoke, fade.
+- Water: splash, droplets, ripple, settling.
+- Electricity/magic: branching path, glow-like bright clusters, pulse, dissipate.
+- Smoke/dust: expansion, drift, breakup, fade.
+- Environment: rain, snow, wind-blown leaves, ambient particles.
+
+VFX QA:
+- Keep the effect readable against the expected scene.
+- Avoid covering essential UI or the player's target.
+- Align pivot/origin with the hit point or emitter.
+- Check loop seams and timing.
+- Use distinct shapes and timing for different gameplay meanings.
+- Remove stray pixels and palette mismatches; combine effects only when the visual hierarchy remains clear.
+
+### 14.9 Pixel-art UI systems for games, apps, and websites
+
+Treat the interface as a complete system, not a collection of unrelated panels.
+
+Plan:
+- Information architecture and user tasks.
+- Layout grid, spacing scale, typography scale, icon grid, panel borders, corner language, and palette tokens.
+- Component states: default, hover, pressed, focused, selected, disabled, loading, success, warning, and error where relevant.
+- Input modes: mouse, keyboard, touch, and gamepad.
+- Responsive breakpoints and safe areas.
+- Contrast, localization, readable text, and accessibility.
+
+Common component inventory:
+- Navigation, tabs, buttons, icon buttons, toggles, checkboxes, radio controls, sliders, dropdowns, text inputs.
+- Dialogs, tooltips, notifications, inventory slots, cards, lists, progress bars, health/mana bars, maps, scoreboards, HUD, shop, settings, and onboarding.
+- Empty, loading, error, confirmation, and success states.
+
+Rules:
+- Keep functional text as actual text whenever possible; use pixel-art frames/icons around it rather than baking every label into a bitmap.
+- Use pixel fonts only when legible at the intended size; test numerals, punctuation, Arabic/Latin scripts, and localization.
+- Provide clear focus/selection indication without relying on hover alone.
+- On touch devices, make hit areas larger than the visible pixel icon.
+- Keep a consistent spacing and border system; do not enlarge panels until they crowd gameplay.
+- Test the UI at real device sizes and aspect ratios, not only in a design canvas.
+- Provide scalable variants or integer scaling for pixel-art assets; don't stretch pixel artwork non-uniformly.
+
+### 14.10 Web and app implementation considerations
+
+- Keep layout, typography, and interaction in native HTML/CSS or native app components; use pixel art as assets and decoration, not as a replacement for functional controls.
+- Use image-rendering strategies that preserve hard edges when scaling pixel assets; verify in actual browsers and device densities.
+- Supply transparent PNG or SVG only when vector output is appropriate; pixel-art sprites are usually raster assets.
+- Export multiple density/size variants when required, but preserve the same pixel grid and avoid fractional scaling.
+- Test light/dark themes, text contrast, keyboard navigation, touch targets, and reduced-motion preferences.
+- For animated decorative assets, provide pause/reduced-motion behavior when they could distract or affect accessibility.
+
+### 14.11 Engine and editor integration
+
+General pixel-art import principles:
+- Use nearest-neighbor/point sampling for pixel sprites.
+- Disable lossy compression and unnecessary mipmaps for crisp 2D pixel art.
+- Prefer integer scaling and whole-pixel camera movement; fractional scaling or subpixel camera positions can cause uneven pixels/jitter.
+- Check texture atlas padding/extrusion and transparent edges to prevent bleeding.
+- Validate pivot, slicing, frame order, animation duration, and collision footprint in the target engine.
+
+Engine-specific starting checks (verify against the installed version):
+- Godot: texture filter set to Nearest; inspect project defaults and per-node overrides; configure integer viewport scaling when required; verify SpriteFrames/TileSet terrain setup.
+- Unity: Sprite Filter Mode Point, Compression None, Pixels Per Unit consistent with the art scale; use Sprite Editor slicing and Pixel Perfect Camera where appropriate.
+- GameMaker: disable texture interpolation for pixel art; verify sprite strip/grid slicing and camera/view scaling.
+- Roblox: use ImageLabel/ImageButton assets at deliberate integer-like display scales where possible; inspect device scaling, UI constraints, aspect ratio, and image resampling. Keep text and interactive controls native to Roblox UI. Test on phone and desktop.
+- Web: use nearest-neighbor image rendering where suitable; inspect CSS sizing and browser scaling at real DPR values.
+
+Never assume a setting is universal across engine versions. Verify current documentation and the actual project configuration.
+
+### 14.12 Reference image analysis and style matching
+
+When a user supplies a reference:
+1. Identify the intended subject and requested changes.
+2. Measure apparent pixel scale, canvas ratio, outline style, palette size, contrast, lighting, perspective, cluster density, and detail level.
+3. Separate essential identity features from incidental details.
+4. Build a small style sheet and palette swatches.
+5. Produce a rough silhouette/blockout and compare before polishing.
+6. Check the result at native size and against the reference.
+7. Record what was matched and what was intentionally changed.
+
+Do not claim exact reconstruction if the reference is unclear, cropped, compressed, or inaccessible. Ask for a clearer image only when missing information materially blocks the task. Do not copy another artist's signature or watermark as part of the asset.
+
+### 14.13 Quality assurance and delivery checklist
+
+Before delivery, inspect:
+
+**Visual**
+- Silhouette and focal point readable at actual size.
+- Consistent pixel scale, palette, outline, perspective, and lighting.
+- No accidental stray pixels, jaggies, banding, texture noise, or unwanted blur.
+- Materials and negative spaces remain distinct.
+- Asset works on intended backgrounds.
+
+**Animation**
+- No unintended jitter, popping, or loop discontinuity.
+- Pivot and baseline remain consistent.
+- Timing, anticipation, impact, and recovery are appropriate.
+- All frames are in the correct order and tags are correct.
+
+**Technical**
+- Correct dimensions, color mode, transparency, format, and naming.
+- Sprite sheet grid, padding, metadata, and frame order verified.
+- Correct sampling/compression settings.
+- Imported and tested in the target project when access exists.
+
+**Product**
+- UI states and input methods are covered.
+- Phone/desktop or target device layouts are tested.
+- Text is legible and localization-ready.
+- Gameplay-critical information is not obscured.
+
+Report honestly: distinguish created, exported, imported, and tested. If engine access is unavailable, state that integration remains unverified.
+
+### 14.14 Standard deliverable package
+
+For a single asset: source file (if available), transparent PNG, dimensions, palette, and intended display size.
+
+For animation: source file, preview GIF/video, PNG sprite sheet, frame dimensions, frame order/tags, frame timing, pivot, and loop notes.
+
+For a tileset: source file, tileset PNG, tile dimensions, terrain/autotile mapping, palette, and a stress-test map screenshot.
+
+For UI: asset exports, component/state sheet, layout measurements, typography notes, responsive variants, and a list of functional elements that must remain native controls.
+
+For a complete game art pack: art brief, style bible, palette, asset inventory, source files, exports, engine import notes, QA report, and known limitations.
+
+### 14.15 Practical validation projects
+
+Do not mark the skill as production-validated merely because a tutorial was read. Validate with small projects:
+
+1. **Icon pack:** 12 icons sharing a palette, outline, grid, and visual weight.
+2. **Character pack:** one hero with idle, walk, run, jump, attack, and hit animations in at least two directions.
+3. **Environment pack:** one terrain with seamless base, edges/corners, variants, props, and a stress-test map.
+4. **VFX pack:** impact, slash, projectile, fire, water, and smoke effects with preview and frame metadata.
+5. **UI pack:** one complete responsive menu/HUD with all interaction states and phone/desktop tests.
+6. **Engine integration:** import the assets into one selected engine and verify sampling, slicing, pivots, timing, and camera scaling.
+
+For each project, keep a test log: target, expected result, actual result, defects found, fixes, and remaining limitations.
+
+### 14.16 Evidence and confidence labels
+
+Every technique should be tagged internally as one of:
+- **Reference-supported:** found in a credible guide or official documentation.
+- **Cross-checked:** supported by more than one independent source.
+- **Practically tested:** reproduced and checked in an editor or target project.
+- **Version-sensitive:** may change with editor/engine/browser versions; verify before use.
+
+Do not promote a technique to Practically tested without a real test. Prefer official documentation for software behavior and established artist tutorials for craft techniques. Treat AI-generated tutorials and unverified blog claims as leads, not final authority.
+
+## 15. Expanded references
+
+### Pixel art craft and learning
+- Lospec tutorial library (586+ tutorials; tags include lines, colors, shading, animation, tiles, isometric, backgrounds, and more): https://lospec.com/pixel-art-tutorials/
+- Pixel Art Drawing — line runs, curves, clusters, banding, dithering, anti-aliasing, hue shifting: https://pixelartdrawing.com/learn/pixel-art-drawing-techniques/
+- PixeMaker — pixel art fundamentals: https://www.pixemaker.com/guides
+- PixeMaker — palette and value design: https://www.pixemaker.com/how-to-make-a-pixel-art-color-palette
+- Wayline — palette and hue shifting: https://www.wayline.io/learn/pixel-art/2
+- Saultoons — walk cycle tutorial: https://www.youtube.com/watch?v=7T6yOk5n-zk
+
+### Tilesets and world building
+- PixeMaker — seamless tiles and autotiling: https://pixemaker.com/how-to-make-a-pixel-art-tileset
+- Spritefy — terrain edges, corners, autotiling: https://spritefy.com/blog/seamless-pixel-art-tilesets
+- Spriteria — editor guide and terrain sets: https://spriteria.app/en/guide/
+
+### Animation, sprite sheets, and software
+- Aseprite official documentation: https://aseprite.org/docs
+- Aseprite animation: https://aseprite.org/docs/animation/
+- Aseprite sprite sheets: https://aseprite.org/docs/sprite-sheet/
+- Aseprite export: https://aseprite.org/docs/exporting/
+- Aseprite CLI: https://aseprite.org/docs/cli/
+
+### Game production and engine integration
+- Pixor — pixel art for games and engine import: https://pixor.art/learn/pixel-art-for-games/
+- Godot documentation: https://docs.godotengine.org/
+- Unity 2D documentation: https://docs.unity3d.com/Manual/Unity2D.html
+- Roblox Creator Documentation: https://create.roblox.com/docs
+
+### VFX
+- PixelLab — animated pixel-art VFX workflow: https://www.youtube.com/watch?v=t8FIMv-8QpI
+
+### Notes on source quality
+- Official editor/engine documentation is the authority for version-specific software behavior.
+- Artist tutorials and community libraries are useful for craft methods, but individual techniques should be tested against the target style.
+- Commercial editor guides can still be useful for general principles; do not assume their product-specific steps apply to another editor.
+- Sources are starting references, not a claim that every page has been exhaustively read or every technique practically tested.
+
+## 16. Version history
 
 - **v0.2:** Foundations, tools, Photoshop setup, layers, walk/run/attack animation.
 - **v0.3:** Expanded scope to websites, apps, and games; added SPECC planning, pixel quality, UI, export, and delivery guidance.
