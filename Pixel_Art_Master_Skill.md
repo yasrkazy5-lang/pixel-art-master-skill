@@ -1,6 +1,6 @@
 # Pixel Art Master Skill
 
-**Version:** 1.0  
+**Version:** 1.2  
 **Updated:** 2026-12-13  
 **Purpose:** A reusable skill for creating production-ready Pixel Art assets for websites, mobile apps, and games.
 
@@ -553,6 +553,8 @@ Do not promote a technique to Practically tested without a real test. Prefer off
 - **v0.4:** Added further workflow and learning notes.
 - **v0.5:** Consolidated the existing skill with structured study notes from Mislav Parts 1–3 and AdamCYounis UI/engine videos, plus a unified cross-platform production workflow.
 - **v1.0:** Added end-to-end production playbooks for advanced drawing cleanup, palettes/materials, character systems, animation/sprite sheets, tilesets/world-building, backgrounds, VFX, complete UI systems, web/app/engine integration, reference analysis, QA, delivery packages, and practical validation projects; expanded source bibliography.
+- **v1.1:** Added advanced artist-level studies for form, perspective, animation craft, asset-library planning, critique, and source evaluation.
+- **v1.2:** Added measurable hands-on benchmark suite, pass/rework thresholds, regression tests, and an agent-hook integration design with safety gates.
 
 
 ## 17. Deep-dive research expansion (2026-12-13)
@@ -822,3 +824,234 @@ Use a defect report with: severity, location/frame, observed symptom, likely cau
 
 ### Research scope note
 This pass screened the above resources and extracted the described topic coverage from available pages/search excerpts. It did not constitute a full watch of the 27-hour course or a complete reading of every Lospec tutorial. No hands-on art or engine integration test was run in this pass. All new content remains reference-supported or cross-reference-informed, not practically tested.
+
+
+## 23. Practical benchmark suite (v1.2)
+
+### 23.1 Purpose and evidence rules
+The benchmark suite turns advice into repeatable tasks with observable outputs. A benchmark is only marked **PASS** after the asset is inspected at its intended display size and the relevant technical checks are run. A prompt, plan, or generated preview alone is not proof of completion.
+
+For every benchmark, record:
+- Task ID, date, tool/editor, canvas size, palette limit, target platform, and intended display size.
+- Source/reference used and any license or attribution requirement.
+- Original output, revised output, and a short change log.
+- Visual score, technical score, defects found, and final status: PASS / REWORK / BLOCKED / NOT TESTED.
+- Whether the result was drawn manually, generated, edited, or imported. Never present generated output as hand-pixeled.
+
+### 23.2 Shared scoring rubric (100 points)
+Score each category from 0 to 5, then multiply by its weight divided by 5.
+
+| Category | Weight | 0 | 3 | 5 |
+|---|---:|---|---|---|
+| Silhouette and recognition | 15 | Unreadable | Recognisable with ambiguity | Instantly readable at target size |
+| Pixel craft and edge control | 15 | Blurry/noisy | Minor jaggies or stray pixels | Deliberate clusters, clean edges |
+| Value and lighting | 10 | Form collapses | Mostly consistent | Clear value hierarchy and consistent light |
+| Palette and material | 10 | Muddy/inconsistent | Usable but generic | Controlled ramps and convincing materials |
+| Style consistency | 10 | Mixel/style mismatch | Mostly consistent | Matches project style bible |
+| Composition and focal hierarchy | 10 | No clear focus | Understandable | Clear hierarchy at actual size |
+| Animation or tile behavior | 10 | Broken | Works with visible issues | Smooth cycle or seamless topology |
+| Technical integration | 15 | Fails import/runtime | Works with minor defects | Correct dimensions, filtering, slicing, pivot, no bleed |
+| Documentation and delivery | 5 | Missing | Partial | Named, packaged, documented, reproducible |
+
+**Release thresholds**
+- **90–100:** production candidate; still requires project-owner approval.
+- **80–89:** acceptable for prototype or controlled release; list remaining defects.
+- **70–79:** REWORK before production use.
+- **Below 70:** redesign the weakest foundations before adding detail.
+- **Automatic blockers:** unreadable at target size, broken animation loop, visible tile seams, wrong transparency, corrupted export, severe style mismatch, or failed runtime import. A high numeric score never overrides a blocker.
+
+Two reviewers should score independently when the asset is important. Record disagreement rather than averaging away a serious defect.
+
+### 23.3 Benchmark A — small icon readability
+**Task:** create one 16×16 and one 32×32 icon for the same concept.
+**Checks:**
+1. Identify the concept at native 1:1 size without zoom.
+2. Inspect on light, dark, and mid-value backgrounds.
+3. Make a one-color silhouette copy; recognition must remain.
+4. Check grayscale/value separation.
+5. Confirm no accidental semi-transparent pixels unless explicitly required.
+6. Scale by integer multiples with nearest-neighbor and verify crisp edges.
+**Pass:** concept remains recognisable at intended UI size; no essential feature depends on a single ambiguous pixel; contrast survives all required backgrounds.
+
+### 23.4 Benchmark B — palette and materials
+**Task:** create a small material study containing wood, stone, metal, glass, cloth, and skin or another soft material.
+**Checks:** each material has a distinct value pattern and cluster language; hue shifts are deliberate; the light direction is shared; metal highlights are controlled; glass remains readable without relying on blur; ramps avoid redundant near-identical colors.
+**Pass:** materials can be identified without labels at the target size and the full study remains coherent under one light setup.
+
+### 23.5 Benchmark C — character consistency
+**Task:** create a character sheet with front, side, back, and at least one three-quarter view; include a neutral pose and an action pose.
+**Checks:** consistent head/body ratios, costume landmarks, palette, outline thickness, accessory placement, and pixel density; silhouette remains recognisable in every view.
+**Pass:** the character is identifiable across views and can be reproduced by another artist using the sheet without inventing missing design rules.
+
+### 23.6 Benchmark D — animation cycle
+**Task:** produce idle plus a 6–8 frame walk or run cycle, then a short attack or impact sequence.
+**Checks:** identify contact, passing, and opposite contact poses; inspect onion skin and filmstrip; check foot placement, body bob, spacing, anticipation, follow-through, and loop seam; test at actual playback speed and native display size.
+**Pass:** no unintended foot sliding, one-frame pops, silhouette flicker, or timing hitch at the loop boundary. Frame count is a starting constraint, not a universal law; add or remove frames when the action needs it.
+
+### 23.7 Benchmark E — tileset and autotiling
+**Task:** create a terrain set with center, edges, outer corners, inner corners, and transitions to a second terrain.
+**Checks:** assemble a test map that exercises every adjacency; test all rotations/flips actually used by the target engine; inspect repeated patterns and collision alignment; test map boundaries and mixed terrain.
+**Pass:** no visible seams, missing adjacency, accidental texture repetition, or collision mismatch in the assembled map. A standalone tile sheet is not enough evidence.
+
+### 23.8 Benchmark F — VFX readability
+**Task:** create one impact, one projectile or slash, and one environmental effect such as smoke, fire, water, or electricity.
+**Checks:** each effect has a readable start, peak, decay, and clear silhouette; timing supports gameplay; effect colors do not hide the character or critical UI; test against bright and dark scenes.
+**Pass:** the effect communicates its action at actual game speed without obscuring essential information.
+
+### 23.9 Benchmark G — pixel UI across screen sizes
+**Task:** create a compact HUD plus one menu screen, including normal, hover/focus, pressed, disabled, selected, and error states where relevant.
+**Checks:** test narrow phone, wide phone, tablet, and desktop layouts; verify touch target size and spacing; ensure text is legible at 1:1; test keyboard/controller focus if supported; confirm decorative pixel art does not reduce contrast or obscure labels.
+**Pass:** no clipped controls, overlapping labels, inaccessible states, or scale-induced blur on any declared target size.
+
+### 23.10 Benchmark H — engine/runtime integration
+**Task:** import a sprite sheet or UI asset into the actual target engine.
+**Checks:** dimensions and frame slicing; pivot/origin; nearest-neighbor or point filtering; compression and alpha settings; atlas padding/bleed; camera pixel alignment; integer scaling; runtime playback; device-specific behavior.
+**Pass:** runtime output matches the source art at the intended scale. Record engine name and version because import settings can change. Never claim engine compatibility from a static editor preview.
+
+### 23.11 Regression suite
+After any revision to a shared palette, base resolution, outline rule, sprite dimensions, or export pipeline, rerun the affected checks:
+- Palette change → material study and all dependent assets.
+- Grid/base-resolution change → representative sprite, UI, and runtime scale checks.
+- Animation edit → loop boundary, timing, and silhouette flicker.
+- Tileset edit → adjacency map and collision test.
+- Export setting edit → transparency, filtering, slicing, and runtime test.
+- UI layout edit → every supported viewport and input mode.
+Maintain a small golden set of approved assets and compare new outputs against it. Do not silently overwrite the approved baseline.
+
+### 23.12 Benchmark report template
+```text
+PROJECT:
+ASSET / TASK ID:
+TARGET: web | mobile | desktop | game engine
+EDITOR / ENGINE + VERSION:
+CANVAS / TILE / FRAME SIZE:
+PALETTE:
+INTENDED DISPLAY SIZE:
+REFERENCE + LICENSE:
+VISUAL SCORE: /100
+TECHNICAL SCORE: PASS | FAIL | NOT TESTED
+BLOCKERS:
+DEFECTS:
+CHANGES MADE:
+FINAL STATUS: PASS | REWORK | BLOCKED | NOT TESTED
+EVIDENCE: preview at 1:1, filmstrip, assembled map, runtime screenshot, export settings
+```
+
+## 24. Agent hooks and automation integration
+
+### 24.1 What a hook is
+A hook is a callback or command invoked by the host agent framework at a defined lifecycle event. It can inspect context, add constraints, validate a tool request, record results, or prevent an unsafe or invalid action. Hooks are not automatically executable merely because this Markdown skill describes them: the host platform must support the relevant event and the user must configure the integration. Event names and input/output contracts differ between frameworks; always inspect the current platform documentation before writing configuration.
+
+### 24.2 Hook design principles
+- Keep hooks deterministic, small, and narrowly scoped.
+- Use hooks for enforceable checks; use the skill instructions for artistic judgment that still requires visual inspection.
+- Never assume a hook can inspect image pixels unless the host actually provides image bytes or a supported vision tool.
+- Never claim an asset passed because a hook ran. A hook may report only the checks it actually completed.
+- Fail safely: if required context or evidence is missing, mark NOT TESTED or request the missing input; do not silently pass.
+- Do not execute untrusted shell commands or third-party hook code. Review permissions and side effects before enabling hooks.
+- Avoid destructive edits in hooks. Prefer read-only validation and explicit approval before overwriting, deleting, publishing, or uploading assets.
+
+### 24.3 Recommended lifecycle mapping
+Map these logical stages to the event names supported by the chosen host:
+
+| Logical stage | Typical lifecycle point | Pixel-art behavior |
+|---|---|---|
+| Session initialization | SessionStart / agent start | Load this skill, project style bible, target platform, and approved asset constraints |
+| Request intake | UserPromptSubmit / beforeTurn | Classify task: draw, critique, animate, tileset, UI, VFX, export, or integration |
+| Before tool execution | PreToolUse / beforeToolCall | Check tool, target path, permissions, destructive side effects, and required inputs |
+| After tool execution | PostToolUse / afterToolCall | Inspect result metadata, file dimensions, alpha, frame count, and tool errors where available |
+| Before final response | Stop / agent end / onChatResponse | Verify evidence, run applicable benchmark checklist, report blockers and untested items |
+| Failure handling | PostToolUseFailure / onChatError | Preserve original files, report failure, retry only when safe, and avoid claiming success |
+
+These are conceptual mappings, not universal event identifiers. For example, OpenAI Agents SDK, Cloudflare Agents, Haystack, Claude Code, and other hosts expose different APIs and lifecycle contracts. Use only events that exist in the selected host.
+
+### 24.4 Task-classification hook logic
+At request intake, classify the request and load only the relevant workflow:
+- **DRAW:** brief → canvas/grid → style/palette → silhouette → values → details → native-size review → export.
+- **CRITIQUE:** inspect original → state what reads → identify highest-impact defect → propose a focused fix → verify revised output.
+- **ANIMATE:** define action and timing → key poses → breakdowns → loop/transition checks → filmstrip and playback review.
+- **TILESET:** define tile size and adjacency rules → build topology → assemble stress-test map → inspect seams/collision.
+- **UI:** define viewport/input targets → component states → readability/accessibility → responsive checks.
+- **VFX:** define gameplay purpose → start/peak/decay → readability over scene → timing and performance.
+- **INTEGRATE/EXPORT:** inspect target engine and version → verify settings → import → runtime evidence.
+If the request combines tasks, create a dependency order rather than skipping checks.
+
+### 24.5 Pre-tool guard
+Before an editor, file, shell, or publishing tool is called, check:
+1. Is the tool appropriate for the requested output?
+2. Is the target project/file explicitly identified?
+3. Is the action read-only, reversible, or destructive?
+4. Does it overwrite or publish user work?
+5. Are required inputs, references, and permissions present?
+6. Can the result be verified afterward?
+Block or ask for approval before destructive or externally visible actions. Never infer permission to publish from permission to create.
+
+### 24.6 Post-tool verification
+After a tool returns:
+- Confirm success from the tool's actual result, not from the intended action.
+- For image files, inspect dimensions, format, alpha channel, and visual appearance when accessible.
+- For sprite sheets, verify frame count, frame dimensions, order, spacing, and playback.
+- For tilesets, assemble a topology test map.
+- For UI, inspect every required viewport and interaction state.
+- For engine integration, inspect the runtime, not just the import dialog.
+- Record exact failures and rerun only the affected tests after a fix.
+If no visual inspection or runtime test is available, state that limitation clearly.
+
+### 24.7 Stop / completion gate
+Do not return "done", "finished", or "production-ready" until:
+- The requested deliverable exists at the verified location.
+- Applicable benchmark checks have been run or explicitly marked NOT TESTED.
+- No automatic blocker remains.
+- Remaining limitations are listed.
+- The user can access the deliverable.
+If a required test cannot be run, report the deliverable as **PARTIAL** or **NOT TESTED**, not PASS.
+
+### 24.8 Platform adapter requirement
+Keep the core skill platform-neutral. If the user selects a host such as OpenAI Agents SDK, Cloudflare Agents, Claude Code, or another agent runtime, create a separate adapter containing:
+- Exact supported event names and schemas from current official documentation.
+- Minimal configuration and handler code.
+- Permission model and safe defaults.
+- Test cases proving each hook fires at the intended point.
+- A disable/uninstall procedure.
+Do not paste one platform's hook configuration into another platform and call it portable.
+
+### 24.9 Example pseudocode (conceptual only)
+```python
+def on_request(task):
+    category = classify_pixel_art_task(task)
+    load_relevant_workflow(category)
+    require_target_size_and_platform_when_material()
+
+def before_tool_call(tool, args):
+    if is_destructive(tool, args) and not explicit_user_approval(args):
+        return BLOCK("Explicit approval required")
+    if not required_inputs_present(tool, args):
+        return BLOCK("Missing required inputs")
+    return ALLOW()
+
+def after_tool_call(result):
+    record_actual_result(result)
+    run_metadata_checks_if_supported(result)
+    if result.failed:
+        preserve_originals()
+        mark_status("BLOCKED")
+
+def before_finish(deliverable, evidence):
+    run_applicable_benchmarks()
+    if missing_required_evidence:
+        mark_status("NOT TESTED")
+    if any_blocker:
+        mark_status("REWORK")
+    return truthful_completion_report()
+```
+This pseudocode is a design reference, not a ready-to-install hook configuration.
+
+## 25. New research references for benchmarks and hooks
+
+- Pixeli review checklist and knowledge base: visual and mechanical checks, native-size readability, animation filmstrip review, and pre-delivery inspection: https://pixeli.pebbly.space/knowledge/rules/07-review-checklist
+- ProkStudio pixel-art fundamentals skill: practical workflow, target-size checks, silhouette-first construction, and defect diagnosis: https://github.com/ProkStudio/skills/tree/main/skills/game/2d/pixel-art-fundamentals
+- OpenAI Agents SDK lifecycle hooks: official distinction between run-level and agent-level hooks, plus agent, model, tool, and handoff lifecycle events: https://openai.github.io/openai-agents-python/agents/
+- Cloudflare Agents lifecycle hooks: official event order and before/after tool behavior; use as a platform-specific example, not a universal schema: https://developers.cloudflare.com/agents/harnesses/think/lifecycle-hooks/
+
+### Research and validation note
+The benchmark suite is a designed test plan, not a claim that the skill has already passed these tests. No sprite, animation, tileset, UI, or engine runtime was produced or tested during this update. The hook section defines integration behavior and pseudocode only; it does not install hooks into a host agent or guarantee automatic execution.
