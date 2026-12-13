@@ -1,6 +1,6 @@
 # Pixel Art Master Skill
 
-**Version:** 1.2  
+**Version:** 1.3  
 **Updated:** 2026-12-13  
 **Purpose:** A reusable skill for creating production-ready Pixel Art assets for websites, mobile apps, and games.
 
@@ -555,6 +555,7 @@ Do not promote a technique to Practically tested without a real test. Prefer off
 - **v1.0:** Added end-to-end production playbooks for advanced drawing cleanup, palettes/materials, character systems, animation/sprite sheets, tilesets/world-building, backgrounds, VFX, complete UI systems, web/app/engine integration, reference analysis, QA, delivery packages, and practical validation projects; expanded source bibliography.
 - **v1.1:** Added advanced artist-level studies for form, perspective, animation craft, asset-library planning, critique, and source evaluation.
 - **v1.2:** Added measurable hands-on benchmark suite, pass/rework thresholds, regression tests, and an agent-hook integration design with safety gates.
+- **v1.3:** Added a structured mastery curriculum, reusable task prompts, project-memory protocol, adversarial QA, and framework-specific hook guidance grounded in current official documentation.
 
 
 ## 17. Deep-dive research expansion (2026-12-13)
@@ -1055,3 +1056,312 @@ This pseudocode is a design reference, not a ready-to-install hook configuration
 
 ### Research and validation note
 The benchmark suite is a designed test plan, not a claim that the skill has already passed these tests. No sprite, animation, tileset, UI, or engine runtime was produced or tested during this update. The hook section defines integration behavior and pseudocode only; it does not install hooks into a host agent or guarantee automatic execution.
+
+
+## 26. Structured mastery curriculum
+
+### 26.1 Learning loop
+Use this loop for every skill, from beginner to advanced:
+1. **Study:** learn one narrowly defined concept from a credible source.
+2. **Observe:** inspect at least three examples and explain why their pixels work.
+3. **Recreate:** reproduce the technique without tracing; keep the reference visible only for comparison.
+4. **Vary:** make a second version with a different palette, silhouette, lighting direction, or target resolution.
+5. **Critique:** identify the single most damaging defect before polishing minor details.
+6. **Apply:** use the technique in a real website, app, or game asset.
+7. **Verify:** run the relevant benchmark and save evidence.
+8. **Teach back:** explain the rule, exceptions, and failure cases in plain language.
+Do not mark a topic mastered after watching a video or reading a tutorial. Mastery requires an independent recreation, a variation, and a passing applied test.
+
+### 26.2 Progressive curriculum
+**Track A — Pixel control**
+- Pixel placement, cluster economy, contour rhythm, diagonals, curves, clean line lengths.
+- Silhouette design, negative space, shape language, visual hierarchy.
+- Palette construction, hue shifting, value grouping, material separation.
+- Light direction, form planes, cast shadows, reflected light, selective outlines.
+- Dithering patterns, selective anti-aliasing, texture restraint, pixel density.
+
+**Track B — Asset craft**
+- Icons and props at 8×8, 16×16, 24×24, 32×32, and larger deliberate grids.
+- Characters, model sheets, expressions, costume landmarks, multiple views.
+- Materials and environment objects with consistent perspective and lighting.
+- Tile families, terrain transitions, architecture, interiors, props, and set dressing.
+- VFX sequences with readable anticipation, peak, and decay.
+
+**Track C — Motion and systems**
+- Key poses, breakdowns, timing, spacing, arcs, anticipation, follow-through.
+- Idle, walk, run, jump, fall, attack, hit, death, interaction, and UI animation.
+- Loop construction, frame tags, onion skinning, playback speed, sprite-sheet layout.
+- Complete asset families: character + props + effects + UI + environment.
+- Style bible, palette ownership, scale rules, naming, and revision control.
+
+**Track D — Product and technical delivery**
+- Responsive pixel UI for phone, tablet, desktop, and game HUDs.
+- Accessibility, contrast, readable typography, focus states, touch targets, and input modes.
+- Web export, app packaging, engine import, atlas slicing, pivots, filtering, alpha, and runtime tests.
+- Performance budgets, file-size discipline, texture reuse, and platform-specific validation.
+- Documentation, handoff, versioning, and regression testing.
+
+### 26.3 Mastery levels
+- **Level 0 — Exposure:** can define the concept but cannot reproduce it.
+- **Level 1 — Guided:** can follow a tutorial or reference with substantial help.
+- **Level 2 — Independent:** can create a clean example without step-by-step instructions.
+- **Level 3 — Transfer:** can apply the technique to a new subject, palette, or resolution.
+- **Level 4 — Production:** can use it consistently in a complete asset set and pass relevant technical checks.
+- **Level 5 — Review/teach:** can diagnose other work, explain trade-offs, and define reliable standards.
+Record a separate level for each topic. Do not assign one global mastery level to the entire field.
+
+### 26.4 Suggested 30-session sequence
+A session may be short or long; complete the task rather than racing the calendar.
+1. Straight lines, diagonals, curves, and contour rhythm.
+2. Silhouette-only icons in three sizes.
+3. Negative space and readability tests.
+4. Limited palette and value grouping.
+5. Hue-shifted ramps.
+6. Wood, stone, metal, cloth, and glass material study.
+7. Light direction and cast shadows.
+8. Cluster cleanup: doubles, jaggies, banding, stray pixels.
+9. Selective outlines and controlled dithering.
+10. Small prop set with one shared style.
+11. Character silhouette exploration.
+12. Character front/side/back model sheet.
+13. Expressions and pose readability.
+14. Idle animation with restrained secondary motion.
+15. Walk cycle with contact and passing poses.
+16. Jump/fall or attack sequence.
+17. Animation timing and loop defect diagnosis.
+18. Terrain tile topology.
+19. Autotile stress-test map.
+20. Small environment scene with foreground/midground/background.
+21. Impact or slash VFX.
+22. Fire, smoke, water, or electricity animation.
+23. HUD components and state variants.
+24. Responsive mobile and desktop menu.
+25. Pixel typography and icon/text balance.
+26. Export a sprite sheet and inspect metadata.
+27. Import into one chosen engine and verify runtime.
+28. Build a mini asset pack with manifest and style bible.
+29. Blind critique and revision using the scoring rubric.
+30. Final capstone: deliver a coherent mini-game, app, or website art package and score every asset.
+After session 30, repeat with a harder brief, not the same subject.
+
+### 26.5 Weekly review
+At the end of each seven sessions:
+- Compare the first and latest work at native size.
+- Identify the three recurring defects.
+- Choose one defect as the next week's focus.
+- Re-run only the affected benchmarks and any dependent regression tests.
+- Record what improved and what did not. Avoid vague claims such as "looks better" without a specific visual reason.
+
+## 27. Reusable task prompt library
+
+These prompts are task templates. Fill in project facts; never invent missing technical constraints.
+
+### 27.1 Create an asset
+```text
+Create a pixel-art asset for: [subject and purpose].
+Target: [game / website / mobile app / desktop app].
+Native canvas: [width × height].
+Intended display size: [size].
+Style reference or style-bible rules: [rules].
+Palette limit / palette: [limit or colors].
+Lighting direction: [direction].
+Required silhouette and details: [requirements].
+Background / transparency: [requirement].
+Deliver: source file if supported, transparent PNG, preview at 1:1,
+and a short note describing dimensions and palette.
+Before finishing, inspect native-size readability and list untested items.
+Do not add decorative detail that harms recognition.
+```
+
+### 27.2 Critique and repair
+```text
+Critique this pixel-art asset without changing it first.
+Separate findings into: critical blockers, major defects, minor polish.
+Inspect silhouette, negative space, clusters, contour rhythm, values,
+palette, material, lighting, style consistency, and native-size readability.
+Choose the three highest-impact fixes and explain why each matters.
+Then ask before making destructive edits or replacing the original.
+After revision, compare before/after and rerun the relevant benchmark.
+```
+
+### 27.3 Animate
+```text
+Animate [action] for [character/object].
+Target frame size: [width × height]; frame count: [range].
+Playback target: [FPS or duration].
+Define key poses, breakdowns, timing, spacing, arcs, anticipation,
+follow-through, and loop/transition behavior before adding polish.
+Preserve character proportions, palette, outline, and pixel density.
+Deliver a filmstrip, playback preview, and frame timing.
+Check loop seam, foot sliding, silhouette flicker, and one-frame pops.
+```
+
+### 27.4 Build a tileset
+```text
+Design a tileset for [environment] using [tile size].
+Specify terrain families, adjacency rules, inner/outer corners,
+transitions, rotations/flips permitted, collision assumptions,
+and any animated tiles.
+Create a topology checklist before drawing.
+Assemble a stress-test map covering every adjacency.
+Do not claim seamless tiling until the assembled map has been inspected.
+```
+
+### 27.5 Build a UI system
+```text
+Design a pixel UI system for [product] with target viewports [sizes].
+List information hierarchy and required components first.
+Define normal, hover/focus, pressed, disabled, selected, and error states.
+Specify typography, contrast, touch targets, keyboard/controller behavior,
+responsive rules, and pixel scaling.
+Test every required viewport at actual display size.
+Do not rasterize text that must remain localizable or accessible.
+```
+
+### 27.6 Export and integrate
+```text
+Prepare [asset] for [engine/platform + exact version].
+Inspect dimensions, frame order, alpha, color mode, pivot, atlas padding,
+filtering, compression, and integer scaling.
+Use current official documentation for version-specific settings.
+Import into the real target and capture runtime evidence.
+If runtime access is unavailable, mark integration NOT TESTED.
+```
+
+## 28. Project memory and continuity protocol
+
+Maintain a compact project record separate from general art knowledge. It should contain:
+- Project name and purpose.
+- Target platforms, screen sizes, and engine/version.
+- Style bible: base pixel scale, outline policy, palette, light direction, perspective, and prohibited styles.
+- Approved references and their license/attribution requirements.
+- Asset manifest: asset ID, filename, dimensions, animation frames, pivot, status, and dependencies.
+- Decisions and reasons, including rejected alternatives.
+- Known defects and unresolved questions.
+- Last passing benchmark and exact evidence.
+- Current source-control revision or backup location.
+
+When resuming a project:
+1. Read the latest project record and asset manifest.
+2. Inspect actual files and current project state; do not trust an old summary over the files.
+3. Identify the last verified milestone.
+4. Continue from the first incomplete task.
+5. Preserve approved assets and create a new revision before risky changes.
+6. Update the record only after the change is verified.
+
+Never store passwords, API keys, private tokens, or personal secrets in a skill or project record. Use the host's secure secret manager.
+
+## 29. Adversarial quality assurance
+
+A robust asset should survive more than the ideal preview. Test it under deliberately difficult conditions:
+- **Scale stress:** inspect at 1×, 2×, 3×, and a non-integer display scale if the product may use one.
+- **Background stress:** place transparent assets over light, dark, saturated, and busy backgrounds.
+- **Grayscale stress:** remove hue to expose weak value separation.
+- **Silhouette stress:** fill the subject with one flat color.
+- **Motion stress:** play animation slower and faster than intended to reveal pops and spacing errors.
+- **Tile stress:** assemble a large random map with every legal adjacency.
+- **Viewport stress:** test the narrowest and widest supported aspect ratios.
+- **Compression stress:** inspect the final exported and imported result, not only the editable source.
+- **Context stress:** view the asset next to real gameplay/UI content to catch scale and contrast conflicts.
+
+A failed stress test is a defect to assess, not automatic proof that the design is unusable. Record the conditions and decide whether they occur in the declared product scope.
+
+## 30. Agent roles and review pipeline
+
+For complex work, divide review responsibilities. These can be separate agents or explicit passes by one agent; do not imply that multiple agents ran if they did not.
+
+- **Art Director:** checks brief, style bible, silhouette, hierarchy, and consistency.
+- **Pixel Craft Reviewer:** checks clusters, contour rhythm, jaggies, banding, AA, dithering, and stray pixels.
+- **Animation Reviewer:** checks poses, timing, spacing, loop, and motion readability.
+- **UI/UX Reviewer:** checks responsive layout, legibility, accessibility, and interaction states.
+- **Technical Artist:** checks formats, dimensions, alpha, atlas, pivots, filtering, engine import, and runtime.
+- **QA Recorder:** collects evidence, benchmark scores, defects, and release status.
+
+Recommended order: Art Direction → Craft → Animation/UI as relevant → Technical Integration → QA. A later reviewer may return work to an earlier stage when a foundational issue is found. The final decision must consider the actual asset and evidence, not just the reviewers' text.
+
+## 31. Framework-specific hook guidance
+
+### 31.1 OpenAI Agents SDK — Python
+The official SDK distinguishes:
+- **RunHooks:** observe one complete runner invocation, including agent handoffs.
+- **AgentHooks:** observe lifecycle events for one specific agent instance.
+Typical callbacks include agent start/end, model start/end, tool start/end, and handoff. Use RunHooks for run-wide telemetry and AgentHooks for behavior scoped to one specialist. Check the current lifecycle reference because callback signatures and context types are versioned.
+
+Conceptual example:
+```python
+from agents import Agent, RunHooks, Runner
+
+class PixelArtRunHooks(RunHooks):
+    async def on_agent_start(self, context, agent):
+        record_event("agent_start", agent.name)
+
+    async def on_tool_start(self, context, agent, tool):
+        record_event("tool_start", agent.name, tool.name)
+
+    async def on_tool_end(self, context, agent, tool, result):
+        record_event("tool_end", agent.name, tool.name)
+
+    async def on_agent_end(self, context, agent, output):
+        record_event("agent_end", agent.name)
+
+agent = Agent(name="Pixel Art Specialist", instructions="Follow the pixel art skill.")
+result = await Runner.run(agent, "Review this asset", hooks=PixelArtRunHooks())
+```
+This is illustrative: `record_event` must be implemented by the application, and exact callback signatures must be checked against the installed SDK version. Logging hooks do not themselves validate image quality or block unsafe actions.
+
+### 31.2 Cloudflare Agents — Think lifecycle
+The documented Think lifecycle exposes server-side `beforeToolCall` and `afterToolCall` hooks. A pre-tool decision can allow, modify, block, or substitute a tool call; after-tool logic receives the result, including blocked/substituted outcomes and errors. Important nuance: blocked or substituted calls may be represented as successful tool outcomes from the model's perspective. Therefore, record the decision separately from execution success.
+
+Example policy:
+```typescript
+beforeToolCall(ctx) {
+  if (ctx.toolName === "publish_asset" && !this.hasExplicitApproval(ctx)) {
+    return { action: "block", reason: "Publishing requires explicit user approval." };
+  }
+}
+
+afterToolCall(ctx) {
+  recordToolOutcome({
+    tool: ctx.toolName,
+    success: ctx.success,
+    durationMs: ctx.durationMs,
+    blockedOrSubstituted: this.wasIntercepted(ctx.toolCallId)
+  });
+}
+```
+This is conceptual pseudocode: `hasExplicitApproval`, `recordToolOutcome`, and `wasIntercepted` are application-defined. Verify current types and runtime behavior before deployment.
+
+### 31.3 Hook acceptance tests
+For each hook adapter, test:
+1. It fires at the documented lifecycle point.
+2. It receives the expected event fields.
+3. A harmless allowed action proceeds unchanged.
+4. A blocked destructive action does not execute.
+5. An approved destructive action executes only after the approval signal is validated.
+6. Tool failures are logged as failures.
+7. Blocked/substituted outcomes are not mislabeled as successful real executions.
+8. Logging failure does not silently authorize a blocked action.
+9. Concurrent runs do not leak project-specific state or mutate shared tool configuration.
+10. Disabling the hook restores the documented baseline behavior.
+
+### 31.4 Security and reliability
+- Treat tool arguments, image metadata, filenames, and external references as untrusted input.
+- Use allowlists for tools and writable paths.
+- Require explicit approval for overwrite, delete, publish, upload, or external sharing.
+- Keep secrets outside prompts, source files, logs, and generated reports.
+- Make hooks idempotent where retries are possible.
+- Add timeouts and bounded retries; never retry a destructive operation blindly.
+- Keep an audit trail of decisions without storing unnecessary private content.
+- Separate telemetry success, tool execution success, visual QA success, and delivery success. They are four different facts.
+
+## 32. Updated primary references
+
+- OpenAI Agents SDK — lifecycle events and RunHooks / AgentHooks: https://openai.github.io/openai-agents-python/agents/
+- OpenAI Agents SDK — lifecycle API reference and callback contracts: https://openai.github.io/openai-agents-python/ref/lifecycle/
+- OpenAI Agents SDK — runner configuration and run-level hooks: https://openai.github.io/openai-agents-python/ref/run/
+- Cloudflare Agents — Think lifecycle hooks, pre-tool decisions and post-tool outcomes: https://developers.cloudflare.com/agents/harnesses/think/lifecycle-hooks/
+- Aseprite documentation — animation timeline, frames, tags, durations, looping, preview, and onion skinning: https://aseprite.org/docs/animation/
+- Aseprite documentation — general workflow, sprite sheets, scripting, and export topics: https://aseprite.org/docs/
+
+### Scope and evidence note
+This v1.3 update adds curriculum, prompts, project-continuity rules, review roles, adversarial tests, and hook adapter examples. It does not prove that an AI agent has installed or executed these hooks. The 30-session plan is a training curriculum, not 30 completed lessons. Benchmarks remain NOT TESTED until actual assets and runtime evidence are produced and reviewed.
