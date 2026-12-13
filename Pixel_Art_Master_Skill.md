@@ -1,6 +1,6 @@
 # Pixel Art Master Skill
 
-**Version:** 1.3  
+**Version:** 1.4  
 **Updated:** 2026-12-13  
 **Purpose:** A reusable skill for creating production-ready Pixel Art assets for websites, mobile apps, and games.
 
@@ -556,6 +556,7 @@ Do not promote a technique to Practically tested without a real test. Prefer off
 - **v1.1:** Added advanced artist-level studies for form, perspective, animation craft, asset-library planning, critique, and source evaluation.
 - **v1.2:** Added measurable hands-on benchmark suite, pass/rework thresholds, regression tests, and an agent-hook integration design with safety gates.
 - **v1.3:** Added a structured mastery curriculum, reusable task prompts, project-memory protocol, adversarial QA, and framework-specific hook guidance grounded in current official documentation.
+- **v1.4:** Added a style-generation system, style families and presets, mood-to-visual translation, controlled style fusion, cross-asset style locking, and style exploration/selection tests.
 
 
 ## 17. Deep-dive research expansion (2026-12-13)
@@ -1365,3 +1366,186 @@ For each hook adapter, test:
 
 ### Scope and evidence note
 This v1.3 update adds curriculum, prompts, project-continuity rules, review roles, adversarial tests, and hook adapter examples. It does not prove that an AI agent has installed or executed these hooks. The 30-session plan is a training curriculum, not 30 completed lessons. Benchmarks remain NOT TESTED until actual assets and runtime evidence are produced and reviewed.
+
+
+## 33. Pixel-art style creation system
+
+### 33.1 Core capability
+The artist/agent must be able to do more than reproduce one default retro look. It should create, compare, refine, and consistently apply distinct pixel-art directions for:
+- Game characters, enemies, props, weapons, environments, tilesets, icons, portraits, and VFX.
+- Website illustrations, pixel-themed landing pages, decorative assets, badges, and small icon systems.
+- Mobile and desktop app interfaces, empty states, onboarding illustrations, avatars, and product mascots.
+- Promotional art, title screens, banners, thumbnails, and visual identity assets.
+
+Do not assume every pixel-art style is suitable for every asset. A tiny status icon, a large portrait, and a scrolling environment have different readability and production constraints.
+
+### 33.2 Style is a parameter system, not just a label
+Before creating a style, define these independent axes:
+1. **Pixel density:** tiny/low-resolution, medium, high-resolution; specify native canvas and intended display scale.
+2. **Palette character:** monochrome, limited hardware-inspired, muted, earthy, pastel, warm, cool, saturated, neon, or broad cinematic.
+3. **Outline language:** none, dark outline, colored outline, selective outline, or variable contour.
+4. **Shading language:** flat, two/three-step cel shading, stepped ramps, selective dithering, material clusters, or high-detail controlled shading.
+5. **Cluster language:** chunky geometric clusters, clean compact clusters, soft rounded clusters, angular clusters, textured clusters.
+6. **Shape language:** cute/rounded, blocky, thin/angular, organic, exaggerated, elegant, mechanical, or graphic.
+7. **Detail density:** minimal, moderate, dense; define where detail is allowed and where it must be removed.
+8. **Lighting:** direction, hardness, contrast, ambient color, rim light, emissive accents, and whether lighting is baked or engine-driven.
+9. **Perspective/camera:** front, side, top-down, three-quarter top-down, isometric, dimetric, orthographic scene, or perspective illusion. Treat camera as a separate axis from rendering style.
+10. **Animation language:** snappy, stepped, smooth frame-by-frame, limited animation, squash/stretch, restrained motion, or effects-heavy.
+11. **Mood and era influence:** cozy, playful, eerie, dramatic, futuristic, nostalgic, arcade-like, contemporary, etc.
+12. **Output context:** game runtime, web, mobile UI, desktop UI, print, or social media.
+
+A style name is only shorthand. The parameter sheet is the real specification.
+
+### 33.3 Style families and starting presets
+The following are original working presets, not rigid historical specifications. Tune dimensions, palette size, and frame timing to the actual brief.
+
+| Preset | Visual signature | Good use | Common risk |
+|---|---|---|---|
+| 1-bit minimal | Two-value monochrome, strong silhouettes, pattern-based tone | Icons, logos, tiny UI, puzzles | Weak readability when shape is too complex |
+| Handheld limited-palette | Small palette, compact sprites, clear value steps | Retro handheld-inspired games | Over-relying on nostalgia instead of clarity |
+| 8-bit arcade | Bold shapes, simple ramps, high contrast, minimal animation | Arcade games, small sprites, score UI | Over-simplified forms |
+| 16-bit adventure | Medium detail, richer ramps, expressive characters, layered scenes | RPGs, platformers, exploration | Excess colors and inconsistent detail |
+| High-resolution pixel illustration | Large canvas, fine clusters, controlled texture and lighting | Portraits, key art, large environments | Mixels and accidental soft painting |
+| Chunky / bold pixel | Large block clusters, limited micro-detail, strong silhouettes | Mobile games, icons, readable action | Shapes can become crude if proportions are careless |
+| Cozy storybook | Warm muted palette, rounded shapes, soft contrast, gentle texture | Farming, life sims, friendly apps | Low contrast and muddy values |
+| Cute chibi | Exaggerated head/body ratio, compact limbs, expressive face | Mascots, avatars, casual games | Repetitive proportions and tiny unreadable features |
+| Dark gothic | Deep values, controlled highlights, angular silhouettes, restrained accents | Horror, dark fantasy, dramatic UI | Crushed shadows and unreadable characters |
+| Neon cyber / synthwave | Dark base, saturated neon accents, graphic glow translated into pixel clusters | Sci-fi, rhythm games, promotional art | Glow overwhelms pixel structure |
+| Anime-inspired pixel | Expressive eyes/hair shapes, stylized poses, selective highlights | Portraits, character games, fan-independent original work | Too much smooth shading or tiny facial noise |
+| Isometric scene craft | Consistent angled grid, clear top/side planes, controlled tile seams | Towns, interiors, strategy maps, infographics | Inconsistent axis angles and tile joins |
+| Tactical / strategy pixel | Strong team/color coding, compact readable units, restrained detail | Tactical maps, unit icons, strategy UI | Units disappear at gameplay zoom |
+| Graphic / poster pixel | Bold composition, limited ramps, large typography-safe shapes | Banners, title screens, landing pages | Decorative effects compete with message |
+| Minimal pixel UI | Consistent icon grid, restrained palette, simple states and strong text hierarchy | Apps, dashboards, HUDs | Pixel decoration reduces usability |
+
+Do not label a work "8-bit", "16-bit", or "32-bit" solely from its canvas dimensions. Describe the actual visual constraints and appearance.
+
+### 33.4 Build a style from a mood brief
+Translate abstract mood words into visible decisions. Example mapping:
+- **Cozy:** warm midtones, low-to-medium contrast, rounded contours, short soft clusters, gentle highlights, restrained texture.
+- **Cute:** simplified silhouettes, larger facial features, rounded corners, clear accent colors, minimal shadow steps.
+- **Dark:** narrow highlight range, deep but separated shadows, controlled rim light, silhouette-first design.
+- **Mysterious:** cool or desaturated palette, selective bright focal points, atmospheric depth, sparse detail.
+- **Energetic:** stronger value contrast, directional shapes, saturated accents, clear motion arcs, short impact timing.
+- **Elegant:** restrained palette, clean contour rhythm, generous negative space, precise highlight placement.
+- **Industrial:** geometric construction, material-specific ramps, hard edges, repeated mechanical details.
+- **Organic/natural:** irregular but intentional contours, varied cluster sizes, earthy hue shifts, asymmetry.
+- **Futuristic:** deliberate emissive accents, cool base palette, modular geometry, consistent interface motifs.
+- **Playful:** lively proportions, readable color separation, expressive animation, controlled exaggeration.
+
+Mood does not dictate one mandatory palette. It suggests a design direction that must still be checked for contrast, audience, and context.
+
+### 33.5 Style creation workflow
+1. Extract the product's purpose, audience, platform, genre, and emotional target.
+2. Choose camera/projection separately from rendering style.
+3. Produce three genuinely different style directions, not three minor recolors.
+4. For each direction, specify pixel density, palette behavior, outline, shading, shapes, texture, lighting, animation, and typography/UI implications.
+5. Create a small style test sheet: one character or mascot, one prop, one environment tile or background element, and one UI icon.
+6. Compare the sheet at intended display size and in context.
+7. Select one direction or combine only compatible traits.
+8. Write the approved style bible and lock shared constraints.
+9. Produce a representative asset pack and run consistency review.
+10. Allow controlled exceptions only when documented.
+
+### 33.6 Style fusion without visual confusion
+Style fusion means combining selected properties, not averaging every reference. Use this method:
+- Choose one **primary style** that owns the pixel density, palette logic, outline, and cluster rules.
+- Choose at most two **secondary influences**, each contributing a clearly named trait such as color mood, shape exaggeration, or animation timing.
+- State which source controls each trait.
+- Create one test sheet before scaling the combination to a full project.
+- Reject combinations that create incompatible pixel scales, conflicting light directions, inconsistent outline thickness, or competing perspective systems.
+
+Never claim an exact recreation of a living artist's distinctive style. Describe and use general visual attributes, and create an original direction.
+
+### 33.7 Style bible template
+```text
+STYLE NAME:
+PROJECT / PRODUCT:
+AUDIENCE / GENRE:
+MOOD:
+PRIMARY STYLE FAMILY:
+SECONDARY INFLUENCES (TRAITS ONLY):
+CAMERA / PROJECTION:
+BASE PIXEL SCALE:
+CANVAS / TILE / CHARACTER SIZE:
+PALETTE RULES:
+OUTLINE RULES:
+SHADING / DITHER RULES:
+CLUSTER / CONTOUR LANGUAGE:
+SHAPE LANGUAGE / PROPORTIONS:
+LIGHT DIRECTION / CONTRAST:
+TEXTURE DENSITY:
+ANIMATION TIMING / MOTION:
+UI / TYPOGRAPHY RULES:
+BACKGROUND / DEPTH RULES:
+ALLOWED EXCEPTIONS:
+DO NOT USE:
+REFERENCE ASSETS:
+APPROVAL STATUS:
+```
+
+### 33.8 Style consistency lock
+Once approved, every asset must be checked against:
+- Pixel density and scale.
+- Palette membership and hue/value behavior.
+- Outline policy and thickness.
+- Shading steps and light direction.
+- Cluster shape, edge rhythm, and detail density.
+- Character/prop proportions and perspective.
+- Animation timing and motion exaggeration.
+- UI corner language, border weight, icon grid, and text hierarchy.
+- Background contrast and focal hierarchy.
+
+A style lock is not a ban on creative variation. It prevents accidental drift; intentional exceptions must be documented.
+
+### 33.9 Style exploration and acceptance tests
+**Test 1 — Three-direction test:** create three distinct style sheets from one brief. A reviewer must be able to explain the visual differences without relying only on their names.
+
+**Test 2 — Same-subject test:** render the same subject in each direction. Check that differences come from deliberate style parameters, not accidental changes in anatomy or object identity.
+
+**Test 3 — Asset-family test:** create a character, prop, tile, and icon in one selected style. They must read as members of the same project.
+
+**Test 4 — Context test:** place the art in the actual app/game/web layout. Check that decorative style does not harm controls, text, gameplay, or accessibility.
+
+**Test 5 — Reproduction test:** give the style bible to a second artist/agent and ask for a new asset without the original creator's explanation. Compare the result against the approved sheet.
+
+**Pass:** the direction is recognisable, repeatable, readable at target size, technically suitable, and consistent across asset types.
+
+### 33.10 Style-change prompts
+```text
+EXPLORE STYLES:
+From this brief, create three substantially different pixel-art directions.
+For each, define pixel density, palette, outlines, shading, clusters,
+shape language, lighting, animation, camera, and intended use.
+Do not draw the full asset pack yet. First create a comparable style test sheet.
+
+CREATE STYLE BIBLE:
+Turn the selected direction into measurable rules and a compact reference.
+Separate mandatory rules from flexible choices and documented exceptions.
+
+APPLY STYLE:
+Apply the approved style bible to [asset].
+Preserve the subject identity and functional readability.
+List any rule that cannot be followed and explain why.
+
+CHANGE STYLE:
+Move the current asset toward [target style traits].
+State which properties will change and which must remain invariant.
+Preserve a copy of the original and compare before/after.
+
+STYLE CONSISTENCY AUDIT:
+Compare these assets against the approved style bible.
+Report mismatches by severity and identify the exact parameter responsible.
+Do not silently recolor or redraw the assets before reporting findings.
+```
+
+### 33.11 Cross-platform adaptation
+- **Games:** prioritize gameplay readability, camera scale, tile/sprite compatibility, animation, and runtime performance.
+- **Mobile apps:** prioritize small-screen legibility, touch targets, icon recognition, contrast, and responsive scaling.
+- **Websites:** prioritize page hierarchy, loading weight, crisp browser rendering, responsive layout, and accessible text separate from decorative art.
+- **Desktop apps:** prioritize information density, state consistency, keyboard focus, scalable panels, and icon-family coherence.
+- **Marketing/print:** prioritize composition, focal point, output resolution, typography-safe areas, and final export dimensions.
+
+The same visual identity may be adapted across these products, but the asset geometry and interaction requirements should not be copied blindly from one platform to another.
+
+### 33.12 Research basis and limitations
+Style dimensions and consistency rules are cross-checked against the sources below. Preset descriptions are practical synthesis and creative starting points, not official taxonomies or mandatory hardware specifications. Always test the chosen direction with actual project assets.
