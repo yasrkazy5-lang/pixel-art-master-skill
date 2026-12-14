@@ -1549,3 +1549,166 @@ The same visual identity may be adapted across these products, but the asset geo
 
 ### 33.12 Research basis and limitations
 Style dimensions and consistency rules are cross-checked against the sources below. Preset descriptions are practical synthesis and creative starting points, not official taxonomies or mandatory hardware specifications. Always test the chosen direction with actual project assets.
+
+
+---
+
+## 34. Grandmaster mastery track — evidence-gated progression
+
+### 34.1 What “Grandmaster” means in this skill
+
+Grandmaster is a practical production standard, not a claim that an artist has memorised tutorials. It means the artist/agent can independently plan, create, diagnose, revise, package, and explain high-quality pixel-art work across different visual directions and delivery contexts. The title is awarded only after the capstones and blind reproduction tests pass.
+
+Do not equate:
+- Documentation coverage with artistic competence.
+- A generated image with editable pixel-art craft.
+- A successful export with a correct in-engine implementation.
+- A single strong asset with repeatable production quality.
+- Familiarity with a style name with the ability to reproduce its visual rules.
+
+### 34.2 Mastery domains and weighted score
+
+Score each domain from 0–100 using submitted artifacts and repeatable tests. The overall score is the weighted sum below. A domain cannot receive a score above 40 without at least one inspected practical artifact; it cannot receive 70 without passing its domain test; it cannot receive 90 without passing a blind or timed test.
+
+| Domain | Weight | Evidence required |
+|---|---:|---|
+| Pixel craft and visual control | 15% | Clean silhouettes, purposeful clusters, controlled edges, no accidental noise/banding, readable forms |
+| Colour, light, materials and composition | 12% | Palette construction, value grouping, hue shifts, material separation, lighting consistency, focal hierarchy |
+| Characters, props and worldbuilding | 12% | Character sheets, turnarounds or directional views, props, modular environment assets |
+| Animation and motion design | 12% | Readable loops and one-shot actions, timing, anticipation, impact, follow-through, controlled sub-pixel motion |
+| Environments, tilesets and perspective | 10% | Coherent tile grammar, transitions, collision-aware layouts, depth and perspective tests |
+| Visual effects and motion graphics | 8% | Multi-stage effects with readable anticipation, impact, decay and game-size testing |
+| UI, icons and product graphics | 10% | Icon families, state variants, hierarchy, responsive tests, accessibility and nine-slice/panel behavior |
+| Style direction and consistency | 8% | Three-direction exploration, measurable style bible, cross-asset consistency, blind reproduction |
+| Technical pipeline and integration | 8% | Source files, naming, metadata, pivots, sprite sheets, engine import, runtime validation |
+| Art direction, critique and iteration | 5% | Actionable critique, prioritised revisions, change logs, justified trade-offs and final review |
+
+**Grandmaster gate:** overall score at least 90/100; no domain below 80; all critical technical and readability blockers cleared; all capstones passed. A score is provisional until the evidence is reviewed.
+
+### 34.3 Level gates
+
+1. **Foundation:** clean basic forms, controlled pixel clusters, line/curve discipline, limited palettes and readable small sprites.
+2. **Practitioner:** complete characters, props, materials, lighting studies, basic loops and small coherent asset groups.
+3. **Advanced:** animation sets, multi-material scenes, tilesets, perspective, VFX, UI families and cross-resolution tests.
+4. **Expert:** production-ready packs with consistent style, source/editable files, metadata, engine integration and documented QA.
+5. **Master:** independent art direction, multiple distinct styles, complex scenes and animation, critique-led iteration, and reliable delivery under constraints.
+6. **Grandmaster:** blind reproduction, original style creation, multi-platform capstones, failure diagnosis, and repeatable quality across unrelated briefs.
+
+A level is not passed by completing its reading list. It is passed by meeting its artifact rubric.
+
+### 34.4 Grandmaster capstone suite
+
+**Capstone A — Pixel craft laboratory**
+- Produce a 16×16 icon, 32×32 prop, and 64×64 detailed object from the same brief.
+- Demonstrate silhouette, grayscale, palette-only, and native-size readability.
+- Submit a clean source file and explain the cluster/edge decisions.
+
+**Capstone B — Character production**
+- Design one original character with front/side or directional views, a compact palette, material separation, and a readable silhouette.
+- Produce idle, walk, run, jump, attack, hit, and defeat animations appropriate to the character's scale.
+- Keep proportions, pivots, feet/contact points, and visual identity consistent.
+
+**Capstone C — Environment and tileset**
+- Create a small playable environment kit: ground, wall, corners, edges, transitions, props, foreground/background layers.
+- Demonstrate seamless repetition, all required adjacency cases, perspective consistency, and collision-aware composition.
+- Test the map in an actual target engine or clearly label it as an art-only mock-up.
+
+**Capstone D — VFX**
+- Produce at least three effects with different motion structures (for example: impact, projectile, and environmental loop).
+- Each effect must have readable anticipation or startup where appropriate, a clear peak, and a controlled decay.
+- Review at actual game scale and against both light and dark backgrounds.
+
+**Capstone E — UI and product design**
+- Build a coherent icon family and a small interface with default, hover/focus, pressed, disabled, selected, and error states where applicable.
+- Test at narrow mobile and desktop viewports.
+- Keep functional text separate from decorative pixel art; verify touch target size, contrast and legibility.
+
+**Capstone F — Style authorship**
+- Start from one written brief and propose three genuinely different visual directions.
+- Choose one, create a measurable style bible, and make a character, prop, environment tile, VFX sample, and UI icon in that style.
+- Give the style bible to a second creator/agent without verbal help. The reproduced asset must remain recognisably consistent.
+
+**Capstone G — Technical delivery**
+- Deliver source files, exports, sprite sheets, frame timing, pivots/origins, naming conventions, and metadata.
+- Import into at least one target runtime (Godot, Unity, GameMaker, Phaser, Roblox UI/image workflow, or another declared target).
+- Verify filtering, scaling, transparency, animation playback, sorting/origin, and runtime readability. Never mark integration passed from a static export alone.
+
+**Capstone H — Art direction and repair**
+- Receive a deliberately flawed pack containing inconsistent palettes, broken clusters, mismatched scale, animation jitter, tile seams, and UI legibility issues.
+- Produce a prioritised defect report, repair the pack, and document before/after evidence.
+- Explain which defects were fixed, which were accepted, and why.
+
+### 34.5 Scoring rubric for every artifact
+
+Score each criterion 0–5:
+- 0: missing or unusable.
+- 1: major defects; intent is difficult to read.
+- 2: partially functional; several visible defects.
+- 3: competent; minor defects remain.
+- 4: production-ready; only negligible issues.
+- 5: exceptional, deliberate, repeatable, and robust under the target constraints.
+
+Criteria:
+1. Brief fit and visual communication.
+2. Silhouette and native-size readability.
+3. Pixel placement, clusters, edge control and cleanup.
+4. Palette, value hierarchy, light and material logic.
+5. Composition, perspective and consistency (where relevant).
+6. Motion, timing and loop quality (where relevant).
+7. Style consistency and art direction.
+8. Technical correctness and delivery.
+9. Context/runtime performance and accessibility (where relevant).
+10. Revision quality and evidence.
+
+Convert the earned points to a percentage. Critical blockers override the average: unreadable gameplay silhouettes, broken tile seams in a required seamless set, missing frames, corrupted transparency, wrong pivots that break runtime behavior, or inaccessible essential UI text mean **Fail** until repaired.
+
+### 34.6 Evidence and anti-inflation rules
+
+Every assessment record must contain:
+- Brief and constraints.
+- Target canvas, palette, scale, and intended use.
+- Original editable/source artifact where available.
+- Exported artifact and metadata.
+- Native-size screenshot or playback.
+- Test conditions and device/runtime when relevant.
+- Defects found, revisions made, and remaining limitations.
+- Reviewer score with reasons.
+
+Never invent a score, test result, tool capability, or source inspection. Mark work as **Not tested**, **Partially tested**, **Passed**, or **Failed**. If the runtime cannot be accessed, report the exact untested integration checks.
+
+### 34.7 Training loop
+
+For each topic:
+1. Study a small set of high-quality references.
+2. Extract principles, constraints, and failure modes.
+3. Make a controlled exercise without tracing the reference.
+4. Inspect at native size and in context.
+5. Compare against the rubric and identify the highest-impact defect.
+6. Revise and preserve before/after evidence.
+7. Repeat with a changed brief or constraint to test transfer.
+8. Record only demonstrated competencies as passed.
+
+Use spaced revisits: repeat a skill after one day, one week, and one month using a different subject. A skill is not considered robust if it only works on the original exercise.
+
+### 34.8 Research anchors for this track
+
+These are selected reference entry points, not a claim that every item in each collection has been read or watched:
+- Lospec tutorial library and its curated foundational/advanced material: https://lospec.com/pixel-art-tutorials
+- Pixel Joint's technical tutorial covering clusters, jaggies, dithering, banding, pillow-shading, noise, selective outlining, and palette construction: https://pixeljoint.com/forum/forum_posts.asp?TID=11299
+- Aseprite documentation for animation, layers, export and production workflow: https://aseprite.org/docs
+- Aseprite slices, pivots, nine-slice data and JSON export: https://aseprite.org/docs/slices/
+- Pixel-art animation timing and loop construction: https://pixor.art/learn/pixel-art-animation/
+- Pixel-art anticipation, smears, easing and secondary animation: https://pixelart.school/learn/pixel-art-anticipation
+- Twelve animation principles applied to pixel art: https://www.youtube.com/watch?v=vwk5UA927Ok
+- Responsive game UI and readable scaling guidance: https://developers.google.com/youtube/gaming/playables/certification/best_practices_design
+
+### 34.9 Initial status
+
+The written skill already contains substantial foundations, production workflows, benchmarks, style direction, and QA plans. That is **documentation coverage**, not proof of Grandmaster performance. At the start of this track:
+- Written foundations: present; require periodic source review.
+- Grandmaster capstones: defined, not yet completed.
+- Practical artifact evidence: not yet recorded in this track.
+- Runtime integration evidence: must be gathered per target.
+- Grandmaster certification: **Not achieved / not yet assessed**.
+
+Do not publish a percentage for artistic mastery until the rubric has been applied to actual artifacts. Track documentation progress and demonstrated practical mastery separately.
