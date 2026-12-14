@@ -1712,3 +1712,95 @@ The written skill already contains substantial foundations, production workflows
 - Grandmaster certification: **Not achieved / not yet assessed**.
 
 Do not publish a percentage for artistic mastery until the rubric has been applied to actual artifacts. Track documentation progress and demonstrated practical mastery separately.
+
+
+---
+
+## 35. Study log 01 — deliberate pixel control, colour, motion and delivery
+
+**Status:** Source study completed for this note. No practical art benchmark has been executed yet.
+
+### 35.1 Pixel art is controlled placement, not merely a low-resolution filter
+
+The defining constraint is deliberate control at pixel/cluster level. A workflow may use line, fill, selection, or other tools; the important question is whether the artist can predict and correct the resulting pixels. Automatic blur or blending that creates uncontrolled intermediate colours can undermine the intended pixel structure. The medium is therefore judged by construction and control, not by the software name or a simplistic maximum-colour rule.
+
+Operational test:
+- Zoom in: can every edge and cluster be explained?
+- Zoom out: does the subject still read immediately?
+- Toggle the palette: are the colours intentional and reusable?
+- Inspect the source: can the artist repair a single pixel or cluster without damaging unrelated areas?
+
+### 35.2 Cluster and edge diagnosis
+
+Treat clusters as designed shapes, not random groups of coloured pixels. During cleanup, inspect:
+- **Jaggies:** irregular stair-step rhythms that create unintended bumps or tangents.
+- **Banding:** parallel contour bands that follow one another too mechanically.
+- **Pillow shading:** highlights and shadows that wrap toward the centre without a believable light source.
+- **Noise:** isolated pixels or tiny clusters that do not describe form, texture, or focal detail.
+- **Weak dithering:** patterns added as decoration rather than to solve a value/texture transition.
+- **Uncontrolled anti-aliasing:** intermediate pixels that soften edges without improving the intended contour.
+- **Selective outline misuse:** outline colour or thickness that changes without a material, lighting, or depth reason.
+
+Repair order:
+1. Correct silhouette and major contour rhythm.
+2. Remove stray pixels and accidental tangencies.
+3. Rebuild large value clusters.
+4. Fix material/light logic.
+5. Add texture only after the form reads.
+6. Recheck at native scale.
+
+### 35.3 Palette and value discipline
+
+A palette is a production constraint and a visual identity system. Build ramps around value separation first, then use hue and saturation shifts to create temperature and material character. Avoid adding colours merely to hide weak form. A larger palette is not automatically better; every added colour increases consistency and maintenance cost.
+
+Palette audit:
+- Reduce the image to grayscale and check the value hierarchy.
+- Temporarily use a restricted palette and see whether the form survives.
+- Check whether adjacent materials separate by value, hue, or edge treatment.
+- Confirm highlights and shadows agree with the chosen light source.
+- Check the palette across the whole asset family, not only one sprite.
+
+### 35.4 Animation must be judged by motion, not frame count
+
+The useful sequence is: key poses → playback → timing → selective in-betweens → cleanup → secondary motion. Strong poses must read as still images before extra frames are added. Vary frame duration: anticipation and holds can be longer; fast action can be brief; impact and recovery need a deliberate rhythm.
+
+For each animation, inspect:
+- Anticipation: does the pose prepare the viewer for the action?
+- Main action: is direction and force readable?
+- Smear or speed cue: does it clarify motion rather than obscure the subject?
+- Easing: does the motion accelerate/decelerate intentionally?
+- Follow-through: do loose parts settle after the main body?
+- Loop closure: does the last frame lead naturally into the first?
+- Pixel stability: are clusters stable, or do they flicker without intent?
+
+### 35.5 Technical metadata is part of the art deliverable
+
+A sprite sheet is not a complete production handoff if the consuming runtime cannot determine frame bounds, pivots, or scaling behavior. Slices can identify named regions, pivot points, and nine-slice data; exported JSON can preserve slice metadata. This matters especially for reusable UI panels and sprites with non-central origins.
+
+Delivery checklist:
+- Source project retained.
+- Export dimensions and frame layout documented.
+- Frame timing and animation tags documented.
+- Pivot/origin and slice bounds checked.
+- Nine-slice center region tested for stretchable UI.
+- Transparency and filtering checked in the target runtime.
+- Exported metadata inspected rather than assumed correct.
+
+### 35.6 Exercises for the first practical verification
+
+**Exercise 1 — Cluster cleanup:** create a simple rock or fruit at 32×32. Make a deliberately noisy version, then repair it. Submit before/after and explain each removed or moved cluster.
+
+**Exercise 2 — Palette control:** shade one sphere as metal, wood, and stone using one coherent compact palette family. Each material must read through highlight shape, value distribution, and texture restraint—not just colour naming.
+
+**Exercise 3 — Motion:** animate a short punch or spell cast with anticipation, fast action, and follow-through. Test at native size and record frame durations.
+
+**Exercise 4 — Production handoff:** export a small icon/panel set with named slices, a tested pivot, and nine-slice metadata. Verify the result in a real consumer or mark runtime verification as pending.
+
+### 35.7 Study sources and scope
+
+- Pixel Joint's tutorial explains intentional pixel control and identifies core failure modes including jaggies, bad dithering, banding, pillow-shading, noise, selective outlining, and palette construction: https://pixeljoint.com/forum/forum_posts.asp?TID=11299
+- Lospec's colour tutorial index identifies foundational references on palettes, shading, hue shifting, bevels, and colour ramps; this is an index, not evidence that every linked tutorial was studied: https://lospec.com/pixel-art-tutorials/tags/colors
+- Pixel Art School's animation lesson demonstrates anticipation, smears, easing and secondary motion with frame timing: https://pixelart.school/learn/pixel-art-anticipation
+- Aseprite's slice documentation defines region bounds, pivots, nine-slice data, and JSON export: https://aseprite.org/docs/slices/
+
+**Study conclusion:** Grandmaster-level work depends on controlled pixel decisions, repeatable visual rules, purposeful timing, and a technically complete handoff. These principles are now recorded as training material; practical competency remains unverified until the exercises are completed and reviewed.
