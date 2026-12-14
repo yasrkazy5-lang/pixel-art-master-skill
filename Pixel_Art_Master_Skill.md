@@ -1804,3 +1804,197 @@ Delivery checklist:
 - Aseprite's slice documentation defines region bounds, pivots, nine-slice data, and JSON export: https://aseprite.org/docs/slices/
 
 **Study conclusion:** Grandmaster-level work depends on controlled pixel decisions, repeatable visual rules, purposeful timing, and a technically complete handoff. These principles are now recorded as training material; practical competency remains unverified until the exercises are completed and reviewed.
+
+
+---
+
+## 36. Operational activation protocol — use this skill on real tasks
+
+### 36.1 Activation and priority
+
+Activate this skill whenever the user asks to create, draw, edit, critique, animate, plan, export, implement, or troubleshoot pixel art or pixel-art-based visual assets. It applies to game sprites, characters, props, tilesets, maps, icons, UI, effects, logos, illustrations, sprite sheets, web/app graphics, and asset pipelines.
+
+Treat the user's current brief and supplied references as the source of truth. Use this document as the production method, not as a reason to override explicit requirements. Preserve established project style rules unless the user asks to change them. Never silently replace a requested pixel-art style with smooth vector art, 3D art, or generic AI concept art.
+
+When the user says only "make it", proceed with sensible defaults if the task is sufficiently clear. Ask one concise question only when a missing fact would materially change the result (for example: target engine when export format depends on it, or whether the requested output must be editable source rather than a rendered preview).
+
+### 36.2 Classify the requested output before choosing tools
+
+Choose the deliverable first. Do not assume every visual request should become a flat image.
+
+| User needs | Primary deliverable | Supporting deliverables |
+|---|---|---|
+| A single visual asset | PNG/WebP preview with transparency when appropriate | Palette, dimensions, editable source if available |
+| Animation | Frame sequence and/or sprite sheet | Frame timing, tags, loop notes, preview |
+| Tileset | Tile atlas with documented grid | Tile size, terrain rules, adjacency/autotile map |
+| Game UI | Screen/state mockup plus individual components | Nine-slice regions, anchors, scaling notes |
+| Website/app graphics | Asset set at required densities | SVG only when pixel-perfect rendering is preserved; CSS usage notes |
+| Critique/repair | Annotated diagnosis and revised asset | Before/after comparison and regression checklist |
+| Engine integration | Import-ready files and setup instructions | Pivot, filtering, compression, animation metadata |
+| Learning/research | Structured lesson and exercises | Sources, confidence labels, practical tests |
+
+If a user explicitly requests an image, create or edit the image using the available image-generation/editing capability when it can satisfy the requirements. If they need editable pixel-level control, structured frame data, or a real project file, do not pretend a rendered preview is equivalent; provide the supported source/data workflow or clearly state the limitation.
+
+### 36.3 Brief normalization
+
+Convert the request into a compact internal production brief before making the asset:
+
+- **Purpose:** what the asset communicates or does.
+- **Asset type:** sprite, icon, UI, tile, background, effect, animation, or set.
+- **Canvas:** exact pixel dimensions, or a justified proposed size.
+- **Style:** palette limits, outline policy, cluster density, perspective, shading, and mood.
+- **Constraints:** reference fidelity, brand/project consistency, platform, file type, transparency, animation, and accessibility.
+- **Context:** what appears around the asset and how it will be used.
+- **Acceptance tests:** the visible conditions that make the result successful.
+
+Do not invent exact technical requirements. If dimensions or engine are unknown and do not block a preview, state the chosen default and keep it easy to revise.
+
+### 36.4 Production sequence
+
+Use this sequence for new assets. Skip only steps that genuinely do not apply.
+
+1. **Read the brief:** extract explicit requirements and separate them from assumptions.
+2. **Reference analysis:** identify silhouette, proportions, palette, light direction, perspective, outline, texture density, and distinctive details. Do not copy unrelated elements from a reference.
+3. **Thumbnail options:** for substantial or ambiguous designs, explore up to three genuinely different silhouettes or compositions before committing. For simple requests, do not waste time on unnecessary options.
+4. **Blockout:** establish silhouette, negative space, proportions, and major value groups before detail.
+5. **Pixel construction:** use deliberate clusters and controlled edge rhythm. Avoid blur, automatic smoothing, and random texture.
+6. **Material and lighting pass:** maintain a coherent light source and distinct material behavior.
+7. **Detail pass:** add only details that improve recognition, function, or atmosphere.
+8. **Native-scale review:** inspect at intended display size, not only zoomed in.
+9. **Context review:** test against the actual background, neighboring assets, UI, or game scene where possible.
+10. **Technical export:** verify dimensions, alpha, frame order, filtering assumptions, pivots, slices, and metadata.
+11. **Final QA:** run the relevant checks in Sections 23 and 29.
+12. **Handoff:** state what was created, file formats, dimensions, known limitations, and what has or has not been tested.
+
+### 36.5 Pixel-art integrity rules
+
+These are mandatory unless the user explicitly asks for a hybrid or intentionally filtered style:
+
+- Work on an integer pixel grid. Avoid fractional coordinates and unintended resampling.
+- Do not use blur, glow, soft gradients, or automatic anti-aliasing as a substitute for pixel clusters. Pixel effects may use controlled stepped ramps.
+- Preserve crisp edges and deliberate cluster shapes. Avoid isolated pixels unless they communicate a purposeful highlight, particle, or texture accent.
+- Keep the palette intentional. Track colour roles and avoid near-duplicate colours with no visual purpose.
+- Maintain consistent outline logic; do not outline every object mechanically if the style uses selective outlines.
+- Make the light source consistent across the asset and its neighboring assets.
+- Check silhouette and readability at native size and in grayscale.
+- Do not claim that a sprite is tileable, animation-ready, engine-ready, or pixel-perfect until the corresponding checks have been performed.
+
+### 36.6 Specialized production recipes
+
+**Character or creature**
+- Establish silhouette and signature features first.
+- Define front/side/back or required gameplay views before producing a large animation set.
+- Lock head/body proportions, palette, outline, and accessory placement in a character sheet.
+- For animation, preserve identity across frames; inspect volume, foot contact, spacing, and cluster flicker.
+
+**Icons and inventory items**
+- Make the silhouette recognizable at the smallest required size.
+- Use one dominant shape and a clear value hierarchy.
+- Test against both light and dark UI backgrounds.
+- Avoid detail that disappears or merges at native size.
+
+**Tilesets and environments**
+- Define tile dimensions, grid origin, terrain categories, and edge/corner transitions first.
+- Separate base terrain, transition pieces, decorations, collision intent, and animated tiles.
+- Test repeated patterns for visible seams and accidental stripes.
+- Build a sample map using the tiles before calling the tileset complete.
+
+**UI and interface assets**
+- Prioritize hierarchy, legibility, hit area, spacing, and state clarity over decoration.
+- Define default, hover, pressed, focused, disabled, selected, loading, and error states where applicable.
+- Design nine-slice regions and anchors intentionally.
+- Test phone and desktop layouts when both are in scope; do not merely scale a desktop composition down.
+
+**VFX and combat effects**
+- Design around anticipation, event, peak, decay, and cleanup.
+- Keep the gameplay subject readable; effects must not hide critical hitboxes or UI.
+- State duration, frame timing, loop behavior, and screen-space/world-space assumptions.
+- Test effect contrast on multiple scene backgrounds.
+
+### 36.7 Animation delivery contract
+
+For every animation, provide or record:
+- Frame dimensions and total frame count.
+- Frame order and frame duration (per-frame if variable).
+- Playback speed or total duration.
+- Loop, one-shot, or ping-pong behavior.
+- Pivot/origin and facing direction.
+- Event frames (impact, sound cue, damage, footstep) when relevant.
+- Whether frames were checked for silhouette consistency, contact, spacing, and flicker.
+
+Do not infer that equal frame durations are correct. Use holds and variable timing when the action requires them. A sprite sheet must have an unambiguous row/column or tag layout.
+
+### 36.8 Tool and source honesty
+
+Use tools that match the requested output. A generated preview is not an editable Aseprite file. A sprite sheet is not proof of correct runtime playback. Pseudocode is not an installed integration. A mockup is not a functioning interface.
+
+When a required tool is unavailable:
+- Say exactly which part cannot be completed.
+- Complete the useful parts that remain possible (brief, palette, frame plan, pixel grid, implementation notes, or test plan).
+- Do not fabricate download links, files, screenshots, tests, source citations, or tool success.
+- Do not claim to have watched a video, opened a project, or tested an engine unless that action actually occurred.
+
+For code or engine setup, identify the target engine/version when known. Keep pixel-art rendering settings explicit: nearest-neighbor filtering, integer scaling where possible, correct transparency, and no unintended mipmap/texture filtering. Treat platform-specific instructions as version-sensitive and verify current documentation when exact API behavior matters.
+
+### 36.9 Final response contract
+
+Keep the handoff concise and concrete. Include only relevant fields:
+
+- **Result:** what was made or changed.
+- **Files:** exact verified file names/links, if files were actually created.
+- **Specs:** dimensions, palette count, frame count, grid, or export format as applicable.
+- **Checks:** tests actually performed and their outcomes.
+- **Limitations:** anything still unverified or unavailable.
+- **Next action:** one useful next step, only if needed.
+
+Never report a numeric quality score without applying the rubric to an inspectable artifact. Never report mastery progression from reading alone. Separate source study, asset creation, critique, and runtime verification as distinct evidence.
+
+### 36.10 Ready-to-use task template
+
+Use this template when a request needs a complete production brief. Fill known values from the conversation; do not ask the user to repeat them.
+
+```text
+PIXEL ART TASK
+Goal:
+Asset type:
+Target platform / engine:
+Canvas or tile size:
+Style and reference:
+Palette constraints:
+Required views / states / frames:
+Background / transparency:
+Export format:
+Must-have details:
+Must-avoid details:
+Acceptance tests:
+Deliverables:
+```
+
+If the user provides only a short request, infer non-critical fields, disclose the defaults briefly, and start.
+
+## 37. Operational readiness and release checklist
+
+This section defines when the skill is ready to be used; it does not claim that every art benchmark has already passed.
+
+### 37.1 Documentation readiness
+
+- [x] Covers static assets, animation, tilesets, environments, UI, VFX, and technical handoff.
+- [x] Includes style creation, consistency rules, critique, and quality benchmarks.
+- [x] Includes task prompts, project continuity, and agent/tool lifecycle guidance.
+- [x] Defines evidence labels and prevents unsupported mastery claims.
+- [x] Defines an operational activation, production, QA, and handoff protocol.
+
+### 37.2 Practical validation still required
+
+- [ ] Complete and review the cluster-cleanup benchmark.
+- [ ] Complete the material/palette benchmark.
+- [ ] Complete an animation benchmark with timing and loop review.
+- [ ] Complete a tileset or UI asset in its target context.
+- [ ] Verify at least one export in a real target engine or application.
+- [ ] Run a regression review against the same project's style rules.
+
+### 37.3 Release status
+
+**Status: READY FOR USE AS AN OPERATIONAL INSTRUCTION SKILL; PRACTICAL ART AND RUNTIME BENCHMARKS REMAIN INCOMPLETE.**
+
+The skill may now guide real requests immediately. Its use does not imply that the assistant has independently passed every capstone or that a target application has been tested. Update this checklist only when inspectable evidence exists.
